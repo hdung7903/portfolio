@@ -305,7 +305,6 @@ export default function Home() {
               >
                 ↗ Live site
               </a>
-              {/* @ts-expect-error — transitionTypes is an experimental Next.js prop */}
               <Link
                 className="plink"
                 href="/projects/tram-hoc"
@@ -335,7 +334,6 @@ export default function Home() {
               </div>
             </div>
             <div className="project-links">
-              {/* @ts-expect-error — transitionTypes is an experimental Next.js prop */}
               <Link
                 className="plink featured"
                 href="/projects/tea-craft"
@@ -375,7 +373,6 @@ export default function Home() {
               </div>
             </div>
             <div className="project-links">
-              {/* @ts-expect-error — transitionTypes is an experimental Next.js prop */}
               <Link
                 className="plink featured"
                 href="/projects/erp-template"

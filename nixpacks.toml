@@ -1,0 +1,4 @@
+# Next.js 16.3 requires Node 20.19+ or Node 22.13+. Keep Nixpacks aligned
+# with the production Docker image even when the platform selects Nixpacks.
+[variables]
+NIXPACKS_NODE_VERSION = "22.13.0"

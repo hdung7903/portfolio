@@ -187,7 +187,6 @@ export default async function ProjectDetail({ params }: { params: Params }) {
   return (
     <div className="case-study-container">
       <div className="case-study-hero">
-        {/* @ts-expect-error — transitionTypes is an experimental Next.js prop */}
         <Link href="/#projects" className="back-link" transitionTypes={["nav-back"]}>
           ← Back to work
         </Link>
