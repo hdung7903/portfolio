@@ -179,11 +179,15 @@ export default async function ProjectDetail({ params }: { params: Params }) {
   if (!project) {
     notFound();
   }
+  const sequence = ["tram-hoc", "tea-craft", "erp-template"];
+  const index = sequence.indexOf(slug);
+  const previousSlug = sequence[(index + sequence.length - 1) % sequence.length];
+  const nextSlug = sequence[(index + 1) % sequence.length];
 
   return (
     <div className="case-study-container">
       <div className="case-study-hero">
-        {/* @ts-ignore — transitionTypes is an experimental Next.js prop */}
+        {/* @ts-expect-error — transitionTypes is an experimental Next.js prop */}
         <Link href="/#projects" className="back-link" transitionTypes={["nav-back"]}>
           ← Back to work
         </Link>
@@ -288,6 +292,10 @@ export default async function ProjectDetail({ params }: { params: Params }) {
         <Link href="/#projects" className="btn-ghost">
           ← Back to work
         </Link>
+        <div className="case-project-nav">
+          <Link href={`/projects/${previousSlug}`} className="case-project-link">← Previous: {PROJECTS_MAP[previousSlug].title}</Link>
+          <Link href={`/projects/${nextSlug}`} className="case-project-link">Next: {PROJECTS_MAP[nextSlug].title} →</Link>
+        </div>
       </div>
     </div>
   );

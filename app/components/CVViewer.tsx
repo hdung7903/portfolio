@@ -35,7 +35,7 @@ export default function CVViewer() {
                 Hoàng Dũng — CV Preview
               </span>
               <div className="cv-modal-actions">
-                <span className="cv-no-download">View only · no download</span>
+                <a className="cv-download" href="/cv.pdf" download>Download CV PDF ↓</a>
                 <button
                   className="cv-close"
                   onClick={() => setIsOpen(false)}
@@ -49,11 +49,9 @@ export default function CVViewer() {
             {/* PDF embed — no toolbar, no download button */}
             <div className="cv-frame-wrap">
               <iframe
-                src="/cv.pdf#toolbar=0&navpanes=0&scrollbar=1&view=FitH"
+                src="/cv.pdf#navpanes=0&scrollbar=1&view=FitH"
                 className="cv-frame"
                 title="Hoàng Dũng CV"
-                // Prevent context-menu save-as on the iframe area
-                onContextMenu={(e) => e.preventDefault()}
               />
             </div>
           </div>

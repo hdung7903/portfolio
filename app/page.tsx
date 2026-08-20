@@ -4,6 +4,8 @@ import type { CSSProperties } from "react";
 import ProjectCard from "./components/ProjectCard";
 import ThreeSphereClient from "./components/ThreeSphereClient";
 import CVViewer from "./components/CVViewer";
+import ProjectEstimator from "./components/ProjectEstimator";
+import ContactForm from "./components/ContactForm";
 
 export default function Home() {
   const jsonLd = {
@@ -148,7 +150,7 @@ export default function Home() {
         {/* LEFT — Headline + CTA */}
         <div className="hero-left">
           <div className="hero-tag">
-            <span className="typewriter-text">Available for freelance</span>
+            <span className="typewriter-text" data-locale="available">Available for freelance</span>
           </div>
 
           <h1>
@@ -186,10 +188,10 @@ export default function Home() {
 
           <div className="hero-cta">
             <a href="#contact" className="btn-primary">
-              Get in touch →
+              <span data-locale="touch">Get in touch →</span>
             </a>
             <a href="#projects" className="btn-ghost">
-              View work
+              <span data-locale="view">View work</span>
             </a>
             <CVViewer />
           </div>
@@ -277,6 +279,7 @@ export default function Home() {
         <div className="projects">
           {/* 3D tilt via ProjectCard client component */}
           <ProjectCard>
+            <div className="project-preview tram-preview" aria-label="Trạm Học visual preview"><span>08:25</span><strong>focus session</strong><i>lo-fi • pomodoro</i></div>
             <div>
               <div className="project-num">01</div>
               <div className="project-title">Trạm Học</div>
@@ -302,7 +305,7 @@ export default function Home() {
               >
                 ↗ Live site
               </a>
-              {/* @ts-ignore — transitionTypes is an experimental Next.js prop */}
+              {/* @ts-expect-error — transitionTypes is an experimental Next.js prop */}
               <Link
                 className="plink"
                 href="/projects/tram-hoc"
@@ -314,6 +317,7 @@ export default function Home() {
           </ProjectCard>
 
           <ProjectCard>
+            <div className="project-preview tea-preview" aria-label="TeaCraft visual preview"><span>TEA CRAFT</span><strong>Jasmine No. 04</strong><i>add to bag · $18</i></div>
             <div>
               <div className="project-num">02</div>
               <div className="project-title">TeaCraft</div>
@@ -331,7 +335,7 @@ export default function Home() {
               </div>
             </div>
             <div className="project-links">
-              {/* @ts-ignore */}
+              {/* @ts-expect-error — transitionTypes is an experimental Next.js prop */}
               <Link
                 className="plink featured"
                 href="/projects/tea-craft"
@@ -351,6 +355,7 @@ export default function Home() {
           </ProjectCard>
 
           <ProjectCard>
+            <div className="project-preview erp-preview" aria-label="ERP dashboard visual preview"><span>TEAM OVERVIEW</span><strong>12 tasks in progress</strong><i>HR · Projects · Calendar</i></div>
             <div>
               <div className="project-num">03</div>
               <div className="project-title">ERP Template</div>
@@ -370,7 +375,7 @@ export default function Home() {
               </div>
             </div>
             <div className="project-links">
-              {/* @ts-ignore */}
+              {/* @ts-expect-error — transitionTypes is an experimental Next.js prop */}
               <Link
                 className="plink featured"
                 href="/projects/erp-template"
@@ -390,6 +395,8 @@ export default function Home() {
           </ProjectCard>
         </div>
       </div>
+
+      <ProjectEstimator />
 
       {/* PROCESS */}
       <div className="section" id="process">
@@ -633,6 +640,7 @@ export default function Home() {
             </div>
           </div>
           <div>
+            <ContactForm />
             <div className="contact-links">
               <a className="clink" href="mailto:leduyhoangdung6i@gmail.com">
                 <div>
