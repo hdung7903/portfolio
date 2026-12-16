@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, JetBrains_Mono, Outfit } from "next/font/google";
+import { Be_Vietnam_Pro, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import "./portfolio.css";
 import { LocaleProvider } from "./components/LocaleProvider";
@@ -7,11 +7,14 @@ import SiteNav from "./components/SiteNav";
 import CustomCursor from "./components/CustomCursor";
 import ClientEffects from "./components/ClientEffects";
 import ScrollProgress from "./components/ScrollProgress";
+import ScrollReveal from "./components/ScrollReveal";
+import Tx from "./components/Tx";
 import AiChatbot from "./components/AiChatbot";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
+// Both faces need the Vietnamese subset, or accented letters fall back mid-word.
+const bodyFace = Be_Vietnam_Pro({
+  variable: "--font-body-face",
+  subsets: ["latin", "vietnamese"],
   weight: ["300", "400", "500"],
   display: "swap",
 });
@@ -23,9 +26,9 @@ const monoFace = JetBrains_Mono({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
+const displayFace = Newsreader({
+  variable: "--font-display-face",
+  subsets: ["latin", "vietnamese"],
   weight: ["400"],
   style: ["normal", "italic"],
   display: "swap",
@@ -123,7 +126,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${outfit.variable} ${monoFace.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${bodyFace.variable} ${monoFace.variable} ${displayFace.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <LocaleProvider>
@@ -131,12 +134,13 @@ export default function RootLayout({
           <div className="atmosphere" aria-hidden="true" />
 
           <a className="skip-link" href="#main">
-            Skip to content
+            <Tx s={"Skip to content"} />
           </a>
 
           <ScrollProgress />
           <CustomCursor />
           <ClientEffects />
+          <ScrollReveal />
 
           <SiteNav />
 
@@ -147,7 +151,7 @@ export default function RootLayout({
           <footer className="site-footer">
             <div className="footer-inner">
               <span className="footer-copy">
-                © {year} Hoàng Dũng — built with Next.js
+                © {year} Hoàng Dũng — <Tx s="built with Next.js" />
               </span>
               <div className="footer-social">
                 <a
@@ -164,7 +168,7 @@ export default function RootLayout({
                 >
                   LinkedIn
                 </a>
-                <a href="#main">Back to top ↑</a>
+                <a href="#main"><Tx s={"Back to top ↑"} /></a>
               </div>
             </div>
           </footer>
