@@ -1,10 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useLocale } from './LocaleProvider';
+import { T } from './LocaleProvider';
 
 export default function CVViewer() {
-  const { t } = useLocale();
   const [isOpen, setIsOpen] = useState(false);
 
   // Escape to dismiss, and stop the page behind from scrolling.
@@ -25,7 +24,7 @@ export default function CVViewer() {
   return (
     <>
       <button className="btn-ghost" onClick={() => setIsOpen(true)}>
-        {t('viewCv')} ↗
+        <T k="viewCv" /> <span aria-hidden="true">&#8599;</span>
       </button>
 
       {isOpen && (

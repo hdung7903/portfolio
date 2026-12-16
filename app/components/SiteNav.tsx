@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { useLocale, type TranslationKey } from './LocaleProvider';
+import { T, useLocale, type TranslationKey } from './LocaleProvider';
 
 const NAV_LINKS: { id: string; key: TranslationKey }[] = [
   { id: 'stack', key: 'navStack' },
@@ -15,7 +15,7 @@ const NAV_LINKS: { id: string; key: TranslationKey }[] = [
 ];
 
 export default function SiteNav() {
-  const { locale, setLocale, t } = useLocale();
+  const { locale, setLocale } = useLocale();
   const [activeId, setActiveId] = useState('');
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -89,11 +89,11 @@ export default function SiteNav() {
               className={activeId === id ? 'nav-active' : undefined}
               onClick={() => setOpen(false)}
             >
-              {t(key)}
+              <T k={key} />
             </a>
           ))}
           <a href="/cv.pdf" download className="mobile-cv">
-            {t('downloadCv')}
+            <T k="downloadCv" />
           </a>
         </div>
 

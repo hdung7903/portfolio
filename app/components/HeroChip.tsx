@@ -1,23 +1,21 @@
 'use client';
 
-import { useLocale } from './LocaleProvider';
+import { T } from './LocaleProvider';
 
 export function AvailabilityChip() {
-  const { t } = useLocale();
   return (
     <p className="status-chip">
       <span className="dot" aria-hidden="true" />
-      {t('available')}
+      <T k="available" />
     </p>
   );
 }
 
 export function ScrollCue() {
-  const { t } = useLocale();
   return (
     <div className="scroll-cue" aria-hidden="true">
       <i />
-      {t('scroll')}
+      <T k="scroll" />
     </div>
   );
 }

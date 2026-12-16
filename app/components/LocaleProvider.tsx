@@ -1,5 +1,6 @@
 'use client';
 
+import { flushSync } from 'react-dom';
 import {
   createContext,
   useCallback,
@@ -85,7 +86,13 @@ function subscribe(onChange: () => void) {
   };
 }
 
-function writeLocale(next: Locale) {
+type ViewTransitionCapableDocument = Document & {
+  startViewTransition?: (
+    arg: (() => void) | { update: () => void; types?: string[] },
+  ) => { finished: Promise<void> };
+};
+
+function commit(next: Locale) {
   cached = next;
   try {
     window.localStorage.setItem(STORAGE_KEY, next);
@@ -93,6 +100,26 @@ function writeLocale(next: Locale) {
     /* private mode — the choice simply won't persist */
   }
   listeners.forEach((listener) => listener());
+}
+
+function writeLocale(next: Locale) {
+  if (next === getSnapshot()) return;
+
+  const doc = document as ViewTransitionCapableDocument;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!doc.startViewTransition || reduced) {
+    commit(next);
+    return;
+  }
+
+  // Each translated label carries its own view-transition-name, so the
+  // browser animates just those words rather than crossfading the page.
+  // flushSync forces the DOM update to land inside the transition callback.
+  doc.startViewTransition({
+    update: () => flushSync(() => commit(next)),
+    types: ['locale-swap'],
+  });
 }
 
 /* ── Context ───────────────────────────────────────────────── */
@@ -128,4 +155,25 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
 export function useLocale() {
   return useContext(LocaleContext);
+}
+
+/**
+ * Renders one translated label. The view-transition name and class let the
+ * browser animate these words individually when the language changes,
+ * instead of crossfading the whole page.
+ */
+export function T({ k }: { k: TranslationKey }) {
+  const { t } = useLocale();
+  return (
+    <span
+      style={
+        {
+          viewTransitionName: `t-${k}`,
+          viewTransitionClass: 'swap',
+        } as React.CSSProperties
+      }
+    >
+      {t(k)}
+    </span>
+  );
 }

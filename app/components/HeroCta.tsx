@@ -1,17 +1,16 @@
 'use client';
 
 import CVViewer from './CVViewer';
-import { useLocale } from './LocaleProvider';
+import { T } from './LocaleProvider';
 
 export default function HeroCta() {
-  const { t } = useLocale();
   return (
     <div className="hero-cta">
       <a href="#contact" className="btn-primary">
-        {t('touch')} →
+        <T k="touch" /> <span aria-hidden="true">&rarr;</span>
       </a>
       <a href="#work" className="btn-ghost">
-        {t('view')}
+        <T k="view" />
       </a>
       <CVViewer />
     </div>

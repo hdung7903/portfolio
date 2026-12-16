@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useLocale } from './LocaleProvider';
+import { T, useLocale } from './LocaleProvider';
 
 type Message = { role: 'user' | 'assistant'; content: string };
 
@@ -47,7 +47,7 @@ const COPY = {
 } as const;
 
 export default function AiChatbot() {
-  const { locale, t } = useLocale();
+  const { locale } = useLocale();
   const ui = COPY[locale];
 
   const [open, setOpen] = useState(false);
@@ -167,7 +167,7 @@ export default function AiChatbot() {
         <span className="orb" aria-hidden="true">
           ✦
         </span>
-        <b>{t('ask')}</b>
+        <b><T k="ask" /></b>
       </button>
     </aside>
   );

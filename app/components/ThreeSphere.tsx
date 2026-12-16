@@ -62,10 +62,10 @@ export default function ThreeSphere() {
       const inner = new THREE.Mesh(
         new THREE.IcosahedronGeometry(0.58, 0),
         new THREE.MeshBasicMaterial({
-          color: 0x6d5cff,
+          color: 0xd4ff00,
           wireframe: true,
           transparent: true,
-          opacity: 0.3,
+          opacity: 0.12,
         }),
       );
       scene.add(inner);
