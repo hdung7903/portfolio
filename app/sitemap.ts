@@ -1,13 +1,13 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://hdung7903.id.vn';
+  const baseUrl = 'https://portfolio.hdung7903.id.vn';
 
   // Define site routes
   const routes = [
     '',
     '/projects/tram-hoc',
-    '/projects/tea-craft',
+    '/projects/teecraft',
     '/projects/erp-template',
   ];
 

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { clientIp, rateLimit } from '../../lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 type Locale = 'EN' | 'VI';
@@ -10,14 +11,79 @@ const fallback = (message: string, locale: Locale) => {
   return en ? 'Dũng can turn your idea into a clear scope: goals, core features, technology, timeline and budget. What are you building, for whom, and when do you need it?' : 'Dũng có thể giúp biến ý tưởng thành một scope rõ ràng: mục tiêu, tính năng cốt lõi, tech stack, timeline và ngân sách. Bạn đang xây dựng sản phẩm gì, cho ai và cần hoàn thành khi nào?';
 };
 
+type Turn = { role: 'user' | 'model'; parts: { text: string }[] };
+
+const MAX_CHARS = 2000;
+const MAX_TURNS = 12;
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+
+/** Client history is untrusted: keep only well-formed, bounded, recent turns. */
+function toContents(messages: unknown): Turn[] {
+  if (!Array.isArray(messages)) return [];
+  const turns: Turn[] = [];
+
+  for (const item of messages.slice(-MAX_TURNS)) {
+    const { role, content } = (item ?? {}) as { role?: unknown; content?: unknown };
+    if ((role !== 'user' && role !== 'assistant') || typeof content !== 'string') continue;
+
+    const mapped = role === 'assistant' ? 'model' : 'user';
+    const part = { text: content.slice(0, MAX_CHARS) };
+    const last = turns.at(-1);
+    if (last?.role === mapped) last.parts.push(part);
+    else if (turns.length || mapped === 'user') turns.push({ role: mapped, parts: [part] });
+  }
+
+  return turns;
+}
+
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => ({})); const message = body.messages?.at(-1)?.content; const locale: Locale = body.locale === 'VI' ? 'VI' : 'EN';
-  if (typeof message !== 'string' || message.length > 2000) return NextResponse.json({ error: 'Invalid message' }, { status: 400 });
+  const body = await request.json().catch(() => null);
+  const latest = body?.messages?.at?.(-1);
+  const message = latest?.content;
+  const locale: Locale = body?.locale === 'VI' ? 'VI' : 'EN';
+
+  if (latest?.role !== 'user' || typeof message !== 'string' || !message.trim() || message.length > MAX_CHARS) {
+    return NextResponse.json({ error: 'Invalid message' }, { status: 400 });
+  }
+
+  if (!rateLimit(`chat:${clientIp(request)}`, 12, 60_000)) {
+    const slow = locale === 'VI'
+      ? 'Bạn gửi hơi nhanh. Chờ một phút rồi hỏi tiếp nhé.'
+      : 'That was a lot of messages at once. Give it a minute and ask again.';
+    return NextResponse.json({ message: slow }, { status: 429 });
+  }
+
+  const local = () => NextResponse.json({ message: fallback(message, locale), provider: 'local' });
+
   const key = process.env.GEMINI_API_KEY;
-  if (!key) return NextResponse.json({ message: fallback(message, locale), provider: 'local' });
+  // The daily cap protects the API quota even if callers rotate addresses.
+  if (!key || !rateLimit('chat:global', 500, 24 * 60 * 60_000)) return local();
+
+  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
+  const system = `You are Hoàng Dũng’s concise portfolio assistant. Answer in ${locale === 'VI' ? 'Vietnamese' : 'English'} only about project scoping, portfolio, skills and contact. Do not invent credentials or exact prices. Encourage a contact form for detailed quotes.`;
+
   try {
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ systemInstruction: { parts: [{ text: `You are Hoàng Dũng’s concise portfolio assistant. Answer in ${locale === 'VI' ? 'Vietnamese' : 'English'} only about project scoping, portfolio, skills and contact. Do not invent credentials or exact prices. Encourage a contact form for detailed quotes.` }] }, contents: [{ role: 'user', parts: [{ text: message }] }] }) });
-    const data = await response.json(); const answer = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    return NextResponse.json({ message: answer || fallback(message, locale), provider: 'gemini' });
-  } catch { return NextResponse.json({ message: fallback(message, locale), provider: 'local' }); }
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: toContents(body.messages),
+        }),
+        signal: AbortSignal.timeout(12_000),
+      },
+    );
+    if (!response.ok) {
+      console.error(`[chat] ${model} responded ${response.status}`);
+      return local();
+    }
+    const data = await response.json();
+    const answer = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    return answer ? NextResponse.json({ message: answer, provider: 'gemini' }) : local();
+  } catch (error) {
+    console.error('[chat] request failed:', (error as Error).name);
+    return local();
+  }
 }

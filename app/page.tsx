@@ -109,7 +109,7 @@ const PILLARS = [
   {
     Mark: MarkCode,
     title: "Production-grade code",
-    desc: "Typed, tested, and structured so the next developer can read it. I write it assuming that developer is not me.",
+    desc: "Typed and structured so the next developer can read it. I write it assuming that developer is not me.",
   },
   {
     Mark: MarkSpeed,
@@ -159,8 +159,8 @@ export default function Home() {
     "@type": "Person",
     name: "Hoàng Dũng",
     alternateName: "hdung7903",
-    url: "https://hdung7903.id.vn",
-    image: "https://hdung7903.id.vn/og-image.png",
+    url: "https://portfolio.hdung7903.id.vn",
+    image: "https://portfolio.hdung7903.id.vn/og-image.png",
     sameAs: ["https://github.com/hdung7903", "https://linkedin.com/in/hdung7903"],
     jobTitle: "Frontend & Fullstack Developer",
     alumniOf: { "@type": "EducationalOrganization", name: "FPT University" },
@@ -414,36 +414,34 @@ export default function Home() {
 
           <ProjectCard>
             <div
-              className="project-preview tea-preview"
-              aria-label="TeaCraft — storefront preview"
+              className="project-preview tee-preview"
+              aria-label="TeeCraft — design studio"
             >
-              <i className="art" aria-hidden="true" />
-              <span>Tea Craft · storefront</span>
-              <strong>Jasmine No. 04</strong>
-              <i>add to bag · $18</i>
+              <strong>Draw it, wear it</strong>
+              <i>prompt · canvas · checkout</i>
             </div>
 
             <div className="project-body">
               <div className="project-head">
                 <span className="project-num">02</span>
-                <h3 className="project-title">TeaCraft</h3>
+                <h3 className="project-title">TeeCraft</h3>
               </div>
               <p className="project-desc">
-                A storefront for a tea brand. Catalogue, cart, accounts, and
-                order management, with server state kept in React Query so the
-                cart and stock counts never drift apart.
+                A T-shirt store with its own design studio: describe an idea or
+                upload a photo, let AI turn it into artwork, place it on the
+                shirt, and order it.
               </p>
               <div className="project-tags">
-                <span className="ptag">React</span>
+                <span className="ptag">Next.js</span>
                 <span className="ptag">TypeScript</span>
                 <span className="ptag">Redux</span>
+                <span className="ptag">Fabric.js</span>
                 <span className="ptag">shadcn/ui</span>
-                <span className="ptag">React Query</span>
               </div>
               <div className="project-links">
                 <Link
                   className="plink featured"
-                  href="/projects/tea-craft"
+                  href="/projects/teecraft"
                   transitionTypes={["nav-forward"]}
                 >
                   Case study →
@@ -505,14 +503,6 @@ export default function Home() {
                 >
                   Case study →
                 </Link>
-                <a
-                  className="plink"
-                  href="https://github.com/hdung7903/erp-template"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub ↗
-                </a>
               </div>
             </div>
           </ProjectCard>

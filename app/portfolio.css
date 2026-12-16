@@ -34,12 +34,12 @@
   --text:        #f2f0ea;
   --text-soft:   #b6b4ac;
   --muted:       #94928a;
-  --faint:       #6a6962;
+  --faint:       #8a8880;
 
   /* Type */
   --font-display: var(--font-instrument-serif), Georgia, serif;
   --font-body:    var(--font-outfit), system-ui, sans-serif;
-  --font-mono:    var(--font-dm-mono), ui-monospace, monospace;
+  --font-mono:    var(--font-mono-face), ui-monospace, monospace;
 
   /* Space & shape */
   --shell:       1180px;
@@ -826,7 +826,7 @@ main { display: block; flex: 1 0 auto; }
 
 .project-card {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   display: grid;
   grid-template-columns: minmax(260px, 340px) 1fr;
   gap: clamp(1.25rem, 3vw, 2.25rem);
@@ -938,7 +938,7 @@ main { display: block; flex: 1 0 auto; }
 /* Faux product previews — layered CSS art */
 .project-preview {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   min-height: 250px;
   border-radius: var(--r-md);
   border: 1px solid var(--line);
@@ -1004,18 +1004,11 @@ main { display: block; flex: 1 0 auto; }
 }
 @keyframes spin-slow { to { rotate: 360deg; } }
 
-/* 02 — TeaCraft: product disc */
-.tea-preview { background: radial-gradient(120% 100% at 75% 10%, #233021, #0d100c 68%); }
-.tea-preview .art {
-  position: absolute;
-  top: 14%;
-  right: 16%;
-  width: 118px;
-  height: 118px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #e8e4a4 0 8%, #8aa352 9% 46%, #30421f 47%);
-  box-shadow: 0 24px 50px -16px rgba(0,0,0,.8), inset 0 -10px 22px rgba(0,0,0,.45);
-}
+/* 02 — TeeCraft: screenshot of the running app */
+.tee-preview { background: #0d100c url('/previews/teecraft.webp') center top / 100% auto no-repeat; }
+/* show the whole screenshot, with the caption underneath it */
+.tee-preview::before,
+.tee-preview::after { content: none; }
 
 /* 03 — ERP: dashboard bars */
 .erp-preview { background: radial-gradient(120% 100% at 30% 0%, #141e2c, #080b10 70%); }
@@ -1056,7 +1049,7 @@ main { display: block; flex: 1 0 auto; }
 
 .tile {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   padding: 1.75rem 1.6rem;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -1110,7 +1103,7 @@ main { display: block; flex: 1 0 auto; }
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--line);
-  overflow: hidden;
+  overflow: clip;
 }
 @media (max-width: 620px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
 
@@ -1143,7 +1136,7 @@ main { display: block; flex: 1 0 auto; }
 .faq-list {
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  overflow: hidden;
+  overflow: clip;
   background: var(--card);
 }
 .faq-item + .faq-item { border-top: 1px solid var(--line); }
@@ -1316,7 +1309,8 @@ legend {
   font-variant-numeric: tabular-nums;
 }
 
-.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-form { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
 .contact-form .form-wide { grid-column: 1 / -1; }
 .contact-form .btn-primary { justify-self: start; }
 .form-status {
@@ -1859,8 +1853,8 @@ legend {
 
 /* ── MOTION ──────────────────────────────────────────────────── */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(22px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; translate: 0 22px; }
+  to   { opacity: 1; translate: 0 0; }
 }
 @keyframes fade-in { from { opacity: 0; } }
 
@@ -1871,7 +1865,7 @@ legend {
 
 .split-word {
   display: inline-block;
-  overflow: hidden;
+  overflow: clip;
   vertical-align: bottom;
   /* Room for descenders inside the clipping box, taken back from layout. */
   padding-bottom: 0.14em;
@@ -1900,11 +1894,11 @@ legend {
     [data-reveal] {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 4% entry 38%;
+      animation-range: entry 0% cover 18%;
     }
-    [data-reveal='2'] { animation-range: entry 10% entry 46%; }
-    [data-reveal='3'] { animation-range: entry 16% entry 54%; }
-    [data-reveal='4'] { animation-range: entry 22% entry 62%; }
+    [data-reveal='2'] { animation-range: cover 3% cover 21%; }
+    [data-reveal='3'] { animation-range: cover 6% cover 24%; }
+    [data-reveal='4'] { animation-range: cover 9% cover 27%; }
 
     /* 2 — Headings unmask upward, line over line */
     .h2:not(:has(.split-word)),
@@ -1913,7 +1907,7 @@ legend {
     .timeline-title {
       animation: unmask linear both;
       animation-timeline: view();
-      animation-range: entry 6% entry 44%;
+      animation-range: entry 0% cover 24%;
     }
 
     /* 3 — Words in a split heading arrive in sequence */
@@ -1921,8 +1915,8 @@ legend {
       animation: word-rise linear both;
       animation-timeline: view();
       animation-range:
-        entry calc(4% + var(--i, 0) * 2.5%)
-        entry calc(34% + var(--i, 0) * 2.5%);
+        cover calc(3% + var(--i, 0) * 2%)
+        cover calc(17% + var(--i, 0) * 2%);
     }
 
     /* 4 — The section rail draws down as you read through the band */
@@ -1971,7 +1965,7 @@ legend {
     .hero-right {
       animation:
         fade-up 0.8s var(--ease-out) 0.05s both,
-        hero-exit linear both;
+        hero-exit linear forwards;
       animation-timeline: auto, view();
       animation-range: normal, exit 0% exit 100%;
     }
@@ -1998,21 +1992,21 @@ legend {
     .stat-item {
       animation: stat-in linear both;
       animation-timeline: view();
-      animation-range: entry 8% entry 50%;
+      animation-range: entry 0% cover 18%;
     }
 
     /* 12 — FAQ rows settle one after another */
     .faq-item {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 4% entry 32%;
+      animation-range: entry 0% cover 18%;
     }
   }
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(26px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; translate: 0 26px; }
+  to   { opacity: 1; translate: 0 0; }
 }
 @keyframes word-rise {
   from { transform: translateY(100%); }
@@ -2035,16 +2029,16 @@ legend {
   to   { translate: 0 7%; }
 }
 @keyframes hero-exit {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(-36px); }
+  from { opacity: 1; translate: 0 0; }
+  to   { opacity: 0; translate: 0 -36px; }
 }
 @keyframes progress {
   from { transform: scaleX(0); }
   to   { transform: scaleX(1); }
 }
 @keyframes stat-in {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; translate: 0 14px; }
+  to   { opacity: 1; translate: 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2058,3 +2052,9 @@ legend {
   .cursor-dot, .cursor-ring { display: none !important; }
   html[data-cursor='on'], html[data-cursor='on'] * { cursor: auto; }
 }
+
+.cs-shot { display: block; width: 100%; height: auto; margin: 1.5rem 0; border: 1px solid var(--line); border-radius: var(--r-md); }
+
+/* reserve the 16:9 screenshot area so the caption never sits on top of it */
+.project-preview.tee-preview { min-height: 0; padding-top: calc(56.25% + 0.75rem); }
+@media (max-width: 760px) { .project-preview.erp-preview { min-height: 240px; } }
