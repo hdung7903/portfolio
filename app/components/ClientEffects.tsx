@@ -10,27 +10,7 @@ export default function ClientEffects() {
 
     const cleanups: Array<() => void> = [];
 
-    /* ── Hero spotlight follows the pointer ───────────────────── */
-    const hero = document.querySelector<HTMLElement>('.hero');
-    if (hero) {
-      let pending = 0;
-      const onMove = (e: MouseEvent) => {
-        if (pending) return;
-        pending = requestAnimationFrame(() => {
-          pending = 0;
-          const { left, top } = hero.getBoundingClientRect();
-          hero.style.setProperty('--mx', `${e.clientX - left}px`);
-          hero.style.setProperty('--my', `${e.clientY - top}px`);
-        });
-      };
-      hero.addEventListener('mousemove', onMove, { passive: true });
-      cleanups.push(() => {
-        hero.removeEventListener('mousemove', onMove);
-        if (pending) cancelAnimationFrame(pending);
-      });
-    }
-
-    /* ── Cursor-tracked sheen on buttons and links ────────────── */
+    /* ── Pointer-tracked highlight on buttons and links ───────── */
     const onButtonMove = (e: MouseEvent) => {
       const btn = (e.target as Element | null)?.closest<HTMLElement>(
         '.btn-primary,.btn-ghost,.plink,.clink',

@@ -31,3 +31,34 @@
     animation-delay: 0s !important;
   }
 }
+
+/* ── Language swap ─────────────────────────────────────────────
+   Translated labels carry view-transition-name + class "swap", so only
+   those words animate. The root snapshot is held still: everything else
+   on the page is identical across the two states. */
+html:active-view-transition-type(locale-swap)::view-transition-old(root),
+html:active-view-transition-type(locale-swap)::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(.swap) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(.swap) {
+  animation: 160ms ease-in both swap-out;
+}
+::view-transition-new(.swap) {
+  animation: 220ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both swap-in;
+}
+
+@keyframes swap-out {
+  to { opacity: 0; transform: translateY(-70%); filter: blur(2px); }
+}
+@keyframes swap-in {
+  from { opacity: 0; transform: translateY(70%); filter: blur(2px); }
+}
+
+/* Keep the page clickable while a transition is running. */
+::view-transition { pointer-events: none; }

@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useLocale } from './LocaleProvider';
+import { T } from './LocaleProvider';
+import SplitText from './SplitText';
 
 const PROJECTS = {
   landing: { label: 'Landing page', minWeeks: 1, maxWeeks: 2, base: 600 },
@@ -24,7 +25,6 @@ type Kind = keyof typeof PROJECTS;
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 export default function ProjectEstimator() {
-  const { t } = useLocale();
   const [kind, setKind] = useState<Kind>('landing');
   const [selected, setSelected] = useState<string[]>([]);
   const [rush, setRush] = useState(false);
@@ -72,7 +72,7 @@ export default function ProjectEstimator() {
     <section className="band band--split" id="estimate">
       <div className="rail">
         <p className="eyebrow">
-          {t('estimate')}
+          <T k="estimate" />
           <span className="idx">04</span>
         </p>
         <p className="rail-note">
@@ -81,7 +81,9 @@ export default function ProjectEstimator() {
       </div>
 
       <div>
-        <h2 className="h2">Turn an idea into a clear first scope.</h2>
+        <h2 className="h2">
+          <SplitText>Turn an idea into a clear first scope.</SplitText>
+        </h2>
         <p className="lede" style={{ marginBottom: '2rem' }}>
           Pick what you need. You get an honest ballpark in seconds — no email
           gate, no sales call required.

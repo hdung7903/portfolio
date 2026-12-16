@@ -30,39 +30,35 @@
   --accent-25:   rgba(212, 255, 0, 0.25);
   --accent-45:   rgba(212, 255, 0, 0.45);
 
-  /* Cool counterpoint — atmosphere only, never text */
-  --violet:      #6d5cff;
-  --cyan:        #2fd8c0;
-
   /* Ink */
   --text:        #f2f0ea;
   --text-soft:   #b6b4ac;
   --muted:       #94928a;
-  --faint:       #6a6962;
+  --faint:       #8a8880;
 
   /* Type */
   --font-display: var(--font-instrument-serif), Georgia, serif;
   --font-body:    var(--font-outfit), system-ui, sans-serif;
-  --font-mono:    var(--font-dm-mono), ui-monospace, monospace;
+  --font-mono:    var(--font-mono-face), ui-monospace, monospace;
 
   /* Space & shape */
   --shell:       1180px;
   --shell-tight: 980px;
   --gutter:      clamp(1.25rem, 5vw, 3rem);
   --band:        clamp(4.5rem, 9vw, 7.5rem);
-  --r-sm:        10px;
-  --r-md:        16px;
-  --r-lg:        24px;
-  --r-pill:      999px;
+  /* Square by default. Editorial work is cut, not rounded. */
+  --r-sm:        2px;
+  --r-md:        2px;
+  --r-lg:        2px;
+  --r-pill:      2px;
 
   /* Motion */
   --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft:   cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Elevation */
-  --lift-1: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 40px -28px rgba(0,0,0,.9);
-  --lift-2: 0 1px 0 rgba(255,255,255,.06) inset, 0 32px 70px -34px rgba(0,0,0,.95);
-  --glow:   0 0 0 1px var(--accent-25), 0 18px 50px -18px rgba(212,255,0,.28);
+  /* Depth comes from hairlines and value, not shadow. */
+  --lift-1: none;
+  --lift-2: none;
 }
 
 /* ── 2. RESET & BASE ─────────────────────────────────────────── */
@@ -125,41 +121,28 @@ button { background: none; border: 0; cursor: pointer; }
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 80% at 50% -10%, rgba(212,255,0,.045), transparent 60%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background: var(--bg);
 }
-.atmosphere::before,
-.atmosphere::after {
+
+/* Measured column rules — the page sits on a visible structure rather
+   than floating over coloured blur. */
+.atmosphere::before {
   content: '';
   position: absolute;
-  width: 46vw;
-  height: 46vw;
-  min-width: 380px;
-  min-height: 380px;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.4;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 100%;
+  max-width: var(--shell);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--line) 0 1px,
+    transparent 1px calc(100% / 6)
+  );
+  opacity: 0.5;
 }
-.atmosphere::before {
-  top: -12vw;
-  right: -8vw;
-  background: radial-gradient(circle, rgba(212,255,0,.22), transparent 65%);
-  animation: drift-a 26s ease-in-out infinite alternate;
-}
-.atmosphere::after {
-  bottom: -16vw;
-  left: -10vw;
-  background: radial-gradient(circle, rgba(109,92,255,.20), transparent 65%);
-  animation: drift-b 32s ease-in-out infinite alternate;
-}
-@keyframes drift-a {
-  to { transform: translate3d(-6vw, 5vw, 0) scale(1.12); }
-}
-@keyframes drift-b {
-  to { transform: translate3d(7vw, -4vw, 0) scale(1.08); }
-}
+@media (max-width: 900px) { .atmosphere::before { display: none; } }
 
 /* Film grain + vignette, above content, inert */
 body::after {
@@ -243,6 +226,7 @@ main { display: block; flex: 1 0 auto; }
   letter-spacing: -0.02em;
   margin-bottom: 1rem;
 }
+.band--split .h2 { margin-bottom: 2.25rem; max-width: 20ch; }
 .lede {
   color: var(--text-soft);
   font-size: 1.02rem;
@@ -250,18 +234,21 @@ main { display: block; flex: 1 0 auto; }
   max-width: 58ch;
 }
 
-/* Gradient sheen for display accents */
-.sheen {
-  background: linear-gradient(100deg, var(--text) 10%, var(--accent) 48%, var(--text) 86%);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: sheen-pan 7s ease-in-out infinite;
+/* Display accent — a rule beneath the word, not a gradient through it. */
+.accent-word {
+  position: relative;
+  color: var(--accent);
+  white-space: nowrap;
 }
-@keyframes sheen-pan {
-  0%, 100% { background-position: 0% 50%; }
-  50%      { background-position: 100% 50%; }
+.accent-word::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.08em;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
 }
 
 /* ── 6. BUTTONS & LINKS ──────────────────────────────────────── */
@@ -287,23 +274,14 @@ main { display: block; flex: 1 0 auto; }
 .btn-primary {
   background: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 10px 28px -12px rgba(212,255,0,.5);
 }
-.btn-primary:hover {
-  background: var(--accent-dim);
-  transform: translateY(-2px);
-  box-shadow: 0 16px 38px -12px rgba(212,255,0,.62);
-}
+.btn-primary:hover { background: var(--accent-dim); }
 .btn-ghost {
   border: 1px solid var(--line-strong);
   color: var(--text-soft);
   background: rgba(255,255,255,.02);
 }
-.btn-ghost:hover {
-  border-color: var(--accent-45);
-  color: var(--text);
-  transform: translateY(-2px);
-}
+.btn-ghost:hover { border-color: var(--accent); color: var(--text); }
 .btn-primary:active,
 .btn-ghost:active { transform: translateY(0); }
 .btn-primary:disabled,
@@ -500,8 +478,6 @@ main { display: block; flex: 1 0 auto; }
 
 /* ── 8. HERO ─────────────────────────────────────────────────── */
 .hero {
-  --mx: 50%;
-  --my: 30%;
   position: relative;
   isolation: isolate;
   max-width: var(--shell);
@@ -526,16 +502,6 @@ main { display: block; flex: 1 0 auto; }
   mask-image: radial-gradient(130% 95% at 50% 25%, #000 25%, transparent 78%);
   -webkit-mask-image: radial-gradient(130% 95% at 50% 25%, #000 25%, transparent 78%);
 }
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(circle 320px at var(--mx) var(--my), rgba(212,255,0,.08), transparent 70%);
-  transition: opacity 0.4s;
-}
-
 .hero-left { animation: fade-up 0.8s var(--ease-out) 0.05s both; }
 .hero-right { animation: fade-up 0.8s var(--ease-out) 0.2s both; }
 
@@ -699,7 +665,6 @@ main { display: block; flex: 1 0 auto; }
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
-  background: rgba(255,255,255,.022);
   font-size: 0.76rem;
   color: var(--text-soft);
   transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
@@ -825,7 +790,7 @@ main { display: block; flex: 1 0 auto; }
   margin-left: -4px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(212,255,0,.10), 0 0 14px var(--accent);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent-25);
 }
 .timeline-date {
   font-family: var(--font-mono);
@@ -861,25 +826,19 @@ main { display: block; flex: 1 0 auto; }
 
 .project-card {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   display: grid;
   grid-template-columns: minmax(260px, 340px) 1fr;
   gap: clamp(1.25rem, 3vw, 2.25rem);
   padding: 1.25rem;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background:
-    linear-gradient(160deg, rgba(255,255,255,.035), rgba(255,255,255,0) 45%),
-    var(--card);
-  box-shadow: var(--lift-1);
+  background: var(--card);
   transform-style: preserve-3d;
   will-change: transform;
   transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
 }
-.project-card:hover {
-  border-color: var(--accent-25);
-  box-shadow: var(--lift-2);
-}
+.project-card:hover { border-color: var(--accent-45); }
 .project-card > *:not(.card-glare) { position: relative; z-index: 2; }
 .card-glare {
   position: absolute;
@@ -931,7 +890,6 @@ main { display: block; flex: 1 0 auto; }
   padding: 0.26rem 0.65rem;
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
-  background: rgba(212,255,0,.035);
   font-family: var(--font-mono);
   font-size: 9.5px;
   letter-spacing: 0.08em;
@@ -980,7 +938,7 @@ main { display: block; flex: 1 0 auto; }
 /* Faux product previews — layered CSS art */
 .project-preview {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   min-height: 250px;
   border-radius: var(--r-md);
   border: 1px solid var(--line);
@@ -1046,18 +1004,11 @@ main { display: block; flex: 1 0 auto; }
 }
 @keyframes spin-slow { to { rotate: 360deg; } }
 
-/* 02 — TeaCraft: product disc */
-.tea-preview { background: radial-gradient(120% 100% at 75% 10%, #233021, #0d100c 68%); }
-.tea-preview .art {
-  position: absolute;
-  top: 14%;
-  right: 16%;
-  width: 118px;
-  height: 118px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #e8e4a4 0 8%, #8aa352 9% 46%, #30421f 47%);
-  box-shadow: 0 24px 50px -16px rgba(0,0,0,.8), inset 0 -10px 22px rgba(0,0,0,.45);
-}
+/* 02 — TeeCraft: screenshot of the running app */
+.tee-preview { background: #0d100c url('/previews/teecraft.webp') center top / 100% auto no-repeat; }
+/* show the whole screenshot, with the caption underneath it */
+.tee-preview::before,
+.tee-preview::after { content: none; }
 
 /* 03 — ERP: dashboard bars */
 .erp-preview { background: radial-gradient(120% 100% at 30% 0%, #141e2c, #080b10 70%); }
@@ -1074,13 +1025,12 @@ main { display: block; flex: 1 0 auto; }
 .erp-preview .art b {
   flex: 1;
   border-radius: 3px 3px 0 0;
-  background: linear-gradient(var(--accent), rgba(212,255,0,.15));
+  background: var(--accent);
+  opacity: 0.85;
   height: var(--h, 40%);
   animation: bar-rise 0.9s var(--ease-out) calc(var(--d, 0) * 90ms) both;
 }
-.erp-preview .art b:nth-child(even) {
-  background: linear-gradient(rgba(109,92,255,.9), rgba(109,92,255,.12));
-}
+.erp-preview .art b:nth-child(even) { opacity: 0.3; }
 @keyframes bar-rise { from { height: 6%; opacity: 0; } }
 
 @media (max-width: 760px) {
@@ -1099,48 +1049,29 @@ main { display: block; flex: 1 0 auto; }
 
 .tile {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   padding: 1.75rem 1.6rem;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  background:
-    linear-gradient(165deg, rgba(255,255,255,.04), rgba(255,255,255,0) 50%),
-    var(--card);
-  box-shadow: var(--lift-1);
+  background: var(--card);
   transform-style: preserve-3d;
   will-change: transform;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
-.tile:hover { border-color: var(--accent-25); box-shadow: var(--lift-2); }
+.tile:hover { border-color: var(--accent-45); }
 .tile > *:not(.card-glare) { position: relative; z-index: 2; }
-
-/* Oversized ghost numeral */
-.tile[data-num]::before {
-  content: attr(data-num);
-  position: absolute;
-  top: -0.35em;
-  right: 0.1em;
-  z-index: 1;
-  font-family: var(--font-display);
-  font-size: 7rem;
-  line-height: 1;
-  color: rgba(255,255,255,.028);
-  pointer-events: none;
-}
 
 .tile-icon {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 1.1rem;
-  border: 1px solid var(--accent-25);
-  border-radius: 12px;
-  background: var(--accent-05);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+  width: 38px;
+  height: 38px;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--line-strong);
   color: var(--accent);
-  font-size: 1.15rem;
+  transition: border-color 0.25s;
 }
+.tile:hover .tile-icon { border-color: var(--accent-45); }
 .tile-kicker {
   font-family: var(--font-mono);
   font-size: 10px;
@@ -1172,7 +1103,7 @@ main { display: block; flex: 1 0 auto; }
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--line);
-  overflow: hidden;
+  overflow: clip;
 }
 @media (max-width: 620px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
 
@@ -1205,7 +1136,7 @@ main { display: block; flex: 1 0 auto; }
 .faq-list {
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  overflow: hidden;
+  overflow: clip;
   background: var(--card);
 }
 .faq-item + .faq-item { border-top: 1px solid var(--line); }
@@ -1269,10 +1200,7 @@ main { display: block; flex: 1 0 auto; }
   padding: 1.6rem;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  background:
-    linear-gradient(165deg, rgba(255,255,255,.035), rgba(255,255,255,0) 45%),
-    var(--card);
-  box-shadow: var(--lift-1);
+  background: var(--card);
 }
 
 label,
@@ -1381,7 +1309,8 @@ legend {
   font-variant-numeric: tabular-nums;
 }
 
-.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-form { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
 .contact-form .form-wide { grid-column: 1 / -1; }
 .contact-form .btn-primary { justify-self: start; }
 .form-status {
@@ -1500,8 +1429,7 @@ legend {
   height: 2px;
   width: 0;
   z-index: 350;
-  background: linear-gradient(90deg, var(--violet), var(--accent));
-  box-shadow: 0 0 14px rgba(212,255,0,.6);
+  background: var(--accent);
   will-change: width;
 }
 
@@ -1575,10 +1503,9 @@ legend {
   font: 500 11px/1 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 14px 34px -12px rgba(212,255,0,.6);
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+  transition: background 0.2s;
 }
-.ai-launcher:hover { transform: translateY(-2px); box-shadow: 0 20px 42px -12px rgba(212,255,0,.7); }
+.ai-launcher:hover { background: var(--accent-dim); }
 .ai-launcher .orb {
   display: grid;
   place-items: center;
@@ -1914,7 +1841,6 @@ legend {
   line-height: 1;
   letter-spacing: -0.04em;
   color: var(--accent);
-  text-shadow: 0 0 60px rgba(212,255,0,.25);
 }
 .not-found-title {
   font-family: var(--font-display);
@@ -1927,24 +1853,192 @@ legend {
 
 /* ── MOTION ──────────────────────────────────────────────────── */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(22px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; translate: 0 22px; }
+  to   { opacity: 1; translate: 0 0; }
 }
 @keyframes fade-in { from { opacity: 0; } }
 
-/* Scroll-driven reveals, with a static fallback so nothing can be
-   left invisible in browsers without animation-timeline. */
-[data-reveal] { animation: fade-up 0.7s var(--ease-out) both; }
+/* ── SCROLL CHOREOGRAPHY ─────────────────────────────────────────
+   Everything below is additive. Without `animation-timeline` support
+   the page renders complete and static, so no content can be stranded
+   invisible waiting for a scroll event that never arrives. */
+
+.split-word {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: bottom;
+  /* Room for descenders inside the clipping box, taken back from layout. */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.split-word > span { display: inline-block; }
+
+.rail { position: relative; }
+.rail::after {
+  content: '';
+  position: absolute;
+  left: -1.25rem;
+  top: 0.4rem;
+  width: 1px;
+  height: 3.5rem;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+@media (max-width: 900px) { .rail::after { display: none; } }
 
 @supports (animation-timeline: view()) {
-  [data-reveal] {
-    animation: fade-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 34%;
+  @media not (prefers-reduced-motion: reduce) {
+
+    /* 1 — Blocks rise as they enter the viewport */
+    [data-reveal] {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+    [data-reveal='2'] { animation-range: cover 3% cover 21%; }
+    [data-reveal='3'] { animation-range: cover 6% cover 24%; }
+    [data-reveal='4'] { animation-range: cover 9% cover 27%; }
+
+    /* 2 — Headings unmask upward, line over line */
+    .h2:not(:has(.split-word)),
+    .contact-head,
+    .cs-section-title,
+    .timeline-title {
+      animation: unmask linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    /* 3 — Words in a split heading arrive in sequence */
+    .split-word > span {
+      animation: word-rise linear both;
+      animation-timeline: view();
+      animation-range:
+        cover calc(3% + var(--i, 0) * 2%)
+        cover calc(17% + var(--i, 0) * 2%);
+    }
+
+    /* 4 — The section rail draws down as you read through the band */
+    .band--split {
+      view-timeline-name: --band;
+      view-timeline-axis: block;
+    }
+    .rail::after {
+      animation: rail-draw linear both;
+      animation-timeline: --band;
+      animation-range: cover 0% cover 92%;
+    }
+
+    /* 5 — Timeline spine draws itself */
+    .timeline::before {
+      transform-origin: top;
+      animation: rail-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 55%;
+    }
+
+    /* 6 — An accent marker travels the project card's edge */
+    .project-card::before {
+      content: '';
+      position: absolute;
+      left: -1px;
+      top: 0;
+      width: 1px;
+      height: 56px;
+      background: var(--accent);
+      z-index: 3;
+      animation: edge-travel linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* 7 — Preview art drifts against the scroll */
+    .project-preview .art {
+      animation: art-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* 8 — Hero holds its entry animation, then recedes on the way out */
+    .hero-left,
+    .hero-right {
+      animation:
+        fade-up 0.8s var(--ease-out) 0.05s both,
+        hero-exit linear forwards;
+      animation-timeline: auto, view();
+      animation-range: normal, exit 0% exit 100%;
+    }
+    .hero-right { animation-delay: 0.2s, 0s; }
+
+    /* 9 — Marquee is driven by scroll position, not a clock */
+    .marquee-track {
+      animation: marquee linear both;
+      animation-timeline: scroll(root block);
+      animation-duration: auto;
+    }
+    .marquee:hover .marquee-track { animation-play-state: running; }
+
+    /* 10 — Reading progress, without a scroll listener */
+    .scroll-progress {
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* 11 — Stat rules sweep in under each figure */
+    .stat-item {
+      animation: stat-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+
+    /* 12 — FAQ rows settle one after another */
+    .faq-item {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
   }
-  [data-reveal='2'] { animation-range: entry 6% entry 42%; }
-  [data-reveal='3'] { animation-range: entry 12% entry 50%; }
-  [data-reveal='4'] { animation-range: entry 18% entry 58%; }
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 26px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes word-rise {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+@keyframes unmask {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 -20% 0); }
+}
+@keyframes rail-draw {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+@keyframes edge-travel {
+  from { transform: translateY(-56px); }
+  to   { transform: translateY(100%); }
+}
+@keyframes art-drift {
+  from { translate: 0 -7%; }
+  to   { translate: 0 7%; }
+}
+@keyframes hero-exit {
+  from { opacity: 1; translate: 0 0; }
+  to   { opacity: 0; translate: 0 -36px; }
+}
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes stat-in {
+  from { opacity: 0; translate: 0 14px; }
+  to   { opacity: 1; translate: 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1958,3 +2052,9 @@ legend {
   .cursor-dot, .cursor-ring { display: none !important; }
   html[data-cursor='on'], html[data-cursor='on'] * { cursor: auto; }
 }
+
+.cs-shot { display: block; width: 100%; height: auto; margin: 1.5rem 0; border: 1px solid var(--line); border-radius: var(--r-md); }
+
+/* reserve the 16:9 screenshot area so the caption never sits on top of it */
+.project-preview.tee-preview { min-height: 0; padding-top: calc(56.25% + 0.75rem); }
+@media (max-width: 760px) { .project-preview.erp-preview { min-height: 240px; } }

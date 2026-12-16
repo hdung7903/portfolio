@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -10,13 +11,14 @@ interface ProjectData {
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
+  screenshot?: string;
   overview: string;
   features: string[];
   architecture: {
     title: string;
     details: string;
   }[];
-  challenges: {
+  challenges?: {
     problem: string;
     solution: string;
   }[];
@@ -63,61 +65,52 @@ const PROJECTS_MAP: Record<string, ProjectData> = {
       }
     ]
   },
-  "tea-craft": {
+  "teecraft": {
     num: "02",
-    title: "TeaCraft",
-    subtitle: "Premium digital e-commerce experience for a specialty tea brand.",
+    title: "TeeCraft",
+    subtitle: "T-shirt store with a design studio: type a prompt or upload an image, then print what you made.",
     role: "Lead Frontend Developer",
     duration: "10/2025 - 11/2025",
-    tags: ["React", "TypeScript", "Redux", "shadcn/ui", "React Query"],
+    tags: ["Next.js", "TypeScript", "Redux", "Fabric.js", "shadcn/ui"],
     githubUrl: "https://github.com/hdung7903/teecraft-fe",
-    overview: "TeaCraft is a fully featured, state-of-the-art e-commerce storefront designed for a luxury tea brand. It prioritizes stunning aesthetic presentation and micro-animations, while delivering high-speed commerce utilities like interactive product filtering, dynamic cart drawers, instant checkout flows, user profile management, and smooth responsive structures.",
+    screenshot: "/previews/teecraft.webp",
+    overview: "TeeCraft is a Vietnamese T-shirt store where customers can buy from the catalogue or design their own. The design studio takes a text prompt or an uploaded photo, generates or restyles the artwork with AI, and places it on the garment on a canvas. Cart, checkout, saved designs and an admin back office complete the flow.",
     features: [
-      "Dynamic catalog browser with smart client-side filters (by flavor, region, type).",
-      "Interactive cart management using state-synchronized drawers.",
-      "Full user account dashboard showing complete order history and tracking.",
-      "Premium responsive UI/UX designed using custom shadcn/ui components."
+      "AI design chat that generates artwork from a prompt or restyles an uploaded photo.",
+      "Canvas editor built on Fabric.js for placing artwork on the shirt.",
+      "Cart and checkout with vouchers, cash on delivery or SePay QR payment.",
+      "Customer account with order history and saved designs.",
+      "Admin area for products, categories, templates, orders, users, vouchers and revenue."
     ],
     architecture: [
       {
-        title: "UI Design System",
-        details: "Crafted with shadcn/ui and custom CSS variables to ensure high-end visual elegance, harmonious color schemes, and seamless dark mode capabilities."
+        title: "Frontend",
+        details: "Next.js App Router with TypeScript. UI built from shadcn/ui and Radix primitives on Tailwind CSS."
       },
       {
         title: "State Management",
-        details: "Engineered with Redux Toolkit for complex cart operations, and React Query (TanStack) to handle seamless, cached client-side API requests."
+        details: "Redux Toolkit holds the session and the cart, and the cart is synced with the server through async thunks."
       },
       {
-        title: "API Layer",
-        details: "Connected to a performant RESTful backend, utilizing Axios interceptors for automatic JWT authentication refresh and secure HTTP-only cookies."
-      }
-    ],
-    challenges: [
-      {
-        problem: "Preventing cart state synchronization delays across tabs and maintaining performance during rapid quantity adjustments.",
-        solution: "Debounced cart dispatch actions, optimized Redux selectors, and synchronized states across tabs using storage listener events."
-      },
-      {
-        problem: "Maintaining layout stability and visual hierarchy with rich high-resolution tea product photography.",
-        solution: "Used modern aspect-ratio CSS controls, layout containers, and loaded compressed modern WebP formats to prevent Content Layout Shift (CLS)."
+        title: "Service Layer",
+        details: "Typed service modules wrap the REST API and a separate AI image service."
       }
     ]
   },
   "erp-template": {
     num: "03",
     title: "ERP Template",
-    subtitle: "Full-stack enterprise ERP with HRM, Agile project management, internal chat and real-time notifications.",
+    subtitle: "Full-stack ERP template: HR and access control working end to end, collaboration modules in progress.",
     role: "Fullstack Developer",
     duration: "05/2025 - Present",
     tags: ["Next.js", "React", "Spring Boot", "Java", "PostgreSQL", "Redis", "Docker"],
-    githubUrl: "https://github.com/hdung7903/erp-template",
-    overview: "ERP Template is a full-stack enterprise resource planning system that unifies human resource management (HRM), Agile/Scrum project management, an internal team calendar, real-time chat and instant notifications into a single platform. The backend is a Spring Boot modular monolith backed by PostgreSQL and Redis, while the frontend is a Next.js dashboard. The system ships with role-based access control (RBAC), JWT authentication, OTP email verification and a fully implemented HRM suite covering employee records, labour contracts, leave approval workflows and geolocation-aware timekeeping.",
+    overview: "ERP Template is a full-stack enterprise resource planning template. HR management, authentication and role-based access control run end to end against a Spring Boot modular monolith backed by PostgreSQL and Redis. Scrum boards, calendar, chat and notifications have their database schema and Next.js screens, with the API wiring still in progress.",
     features: [
       "Complete HRM suite: employee onboarding, skill profiles, labour contracts with Vietnamese labour-law validation, two-level leave approval, and IP/GPS-based timekeeping.",
       "Role-based access control with a visual permission matrix for managing roles and granular permissions.",
       "Secure authentication: email login, OTP verification, refresh tokens, forced first-login password change, and account locking enforced at the JWT filter level.",
-      "Agile/Scrum workspace with projects, sprints, Kanban board, backlog and issue tracking (Epic, Story, Task, Bug).",
-      "Internal collaboration: real-time chat channels and direct messages over WebSocket, team calendar and notification center."
+      "Agile/Scrum screens for sprints, Kanban board and backlog, with the schema in place (UI on mock data for now).",
+      "Chat, team calendar and notification center designed and laid out, not yet connected to the API."
     ],
     architecture: [
       {
@@ -151,7 +144,7 @@ const PROJECTS_MAP: Record<string, ProjectData> = {
 };
 
 export function generateStaticParams() {
-  return [{ slug: "tram-hoc" }, { slug: "tea-craft" }, { slug: "erp-template" }];
+  return [{ slug: "tram-hoc" }, { slug: "teecraft" }, { slug: "erp-template" }];
 }
 
 type Params = Promise<{ slug: string }>;
@@ -164,11 +157,18 @@ export async function generateMetadata({ params }: { params: Params }) {
   return {
     title: project.title,
     description: project.subtitle,
-    alternates: { canonical: `https://hdung7903.id.vn/projects/${slug}` },
+    alternates: { canonical: `https://portfolio.hdung7903.id.vn/projects/${slug}` },
     openGraph: {
       title: `${project.title} — Hoàng Dũng`,
       description: project.subtitle,
       type: "article",
+      images: ["/og-image.png"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — Hoàng Dũng`,
+      description: project.subtitle,
+      images: ["/og-image.png"],
     }
   };
 }
@@ -180,7 +180,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
   if (!project) {
     notFound();
   }
-  const sequence = ["tram-hoc", "tea-craft", "erp-template"];
+  const sequence = ["tram-hoc", "teecraft", "erp-template"];
   const index = sequence.indexOf(slug);
   const previousSlug = sequence[(index + sequence.length - 1) % sequence.length];
   const nextSlug = sequence[(index + 1) % sequence.length];
@@ -222,6 +222,16 @@ export default async function ProjectDetail({ params }: { params: Params }) {
         <div className="cs-section" data-reveal="">
           <h2 className="cs-section-title">Overview</h2>
           <p className="cs-section-text">{project.overview}</p>
+          {project.screenshot && (
+            <Image
+              className="cs-shot"
+              src={project.screenshot}
+              alt={`${project.title} home page`}
+              width={1200}
+              height={675}
+              sizes="(max-width: 900px) 100vw, 860px"
+            />
+          )}
           <div className="cs-links">
             {project.liveUrl && (
               <a
@@ -269,23 +279,25 @@ export default async function ProjectDetail({ params }: { params: Params }) {
           </div>
         </div>
 
-        <div className="cs-section" data-reveal="">
-          <h2 className="cs-section-title">Challenges &amp; Solutions</h2>
-          <div className="cs-challenges">
-            {project.challenges.map((ch, index) => (
-              <div key={index} className="cs-challenge-card">
-                <div className="cs-challenge-block">
-                  <span className="cs-block-label label-problem">Challenge</span>
-                  <p className="cs-block-text">{ch.problem}</p>
+        {project.challenges && (
+          <div className="cs-section" data-reveal="">
+            <h2 className="cs-section-title">Challenges &amp; Solutions</h2>
+            <div className="cs-challenges">
+              {project.challenges.map((ch, index) => (
+                <div key={index} className="cs-challenge-card">
+                  <div className="cs-challenge-block">
+                    <span className="cs-block-label label-problem">Challenge</span>
+                    <p className="cs-block-text">{ch.problem}</p>
+                  </div>
+                  <div className="cs-challenge-block">
+                    <span className="cs-block-label label-solution">Solution</span>
+                    <p className="cs-block-text">{ch.solution}</p>
+                  </div>
                 </div>
-                <div className="cs-challenge-block">
-                  <span className="cs-block-label label-solution">Solution</span>
-                  <p className="cs-block-text">{ch.solution}</p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="case-study-footer">

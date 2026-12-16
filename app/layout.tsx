@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, DM_Mono, Outfit } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import "./portfolio.css";
 import { LocaleProvider } from "./components/LocaleProvider";
@@ -16,9 +16,9 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
-  subsets: ["latin"],
+const monoFace = JetBrains_Mono({
+  variable: "--font-mono-face",
+  subsets: ["latin", "vietnamese"],
   weight: ["400", "500"],
   display: "swap",
 });
@@ -41,7 +41,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hdung7903.id.vn"),
+  metadataBase: new URL("https://portfolio.hdung7903.id.vn"),
   title: {
     default: TITLE,
     template: "%s — Hoàng Dũng",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     "web developer Vietnam",
     "FPT University graduate",
   ],
-  authors: [{ name: "Hoàng Dũng", url: "https://hdung7903.id.vn" }],
+  authors: [{ name: "Hoàng Dũng", url: "https://portfolio.hdung7903.id.vn" }],
   creator: "Hoàng Dũng",
   publisher: "Hoàng Dũng",
   icons: {
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "vi_VN",
     alternateLocale: ["en_US"],
-    url: "https://hdung7903.id.vn",
+    url: "https://portfolio.hdung7903.id.vn",
     title: TITLE,
     description: DESCRIPTION,
     siteName: "Hoàng Dũng Portfolio",
@@ -108,7 +108,7 @@ export const metadata: Metadata = {
     creator: "@hdung7903",
   },
   alternates: {
-    canonical: "https://hdung7903.id.vn",
+    canonical: "https://portfolio.hdung7903.id.vn",
   },
 };
 
@@ -123,7 +123,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${outfit.variable} ${dmMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${outfit.variable} ${monoFace.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <LocaleProvider>

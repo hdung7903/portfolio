@@ -3,7 +3,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 
 type Values = { projectType: string; budget: string; message: string };
-type Status = { state: 'idle' | 'sending' | 'ok' | 'error'; text: string };
+type Status = {
+  state: 'idle' | 'sending' | 'ok' | 'error';
+  text: string;
+  /** Pre-filled email, so a failed send doesn't lose what was typed. */
+  mailto?: string;
+};
 
 const EMPTY: Values = { projectType: '', budget: '', message: '' };
 
@@ -43,9 +48,21 @@ export default function ContactForm() {
         text: 'Received — Dũng will reply within 24 hours.',
       });
     } catch {
+      const draft = [
+        payload.message,
+        '',
+        `Name: ${payload.name}`,
+        `Project: ${payload.projectType ?? '—'}`,
+        `Budget: ${payload.budget || '—'}`,
+      ].join('\n');
       setStatus({
         state: 'error',
-        text: 'Could not send right now. Please use the email link below.',
+        text: 'Could not send right now.',
+        mailto:
+          'mailto:leduyhoangdung6i@gmail.com?subject=' +
+          encodeURIComponent('Project brief') +
+          '&body=' +
+          encodeURIComponent(draft),
       });
     }
   }
@@ -54,9 +71,18 @@ export default function ContactForm() {
 
   return (
     <form className="contact-form panel" onSubmit={submit} noValidate={false}>
+      {/* Honeypot for bots; off-screen and skipped by keyboard and AT. */}
+      <input
+        className="hp"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
+
       <label>
         Name
-        <input name="name" required autoComplete="name" placeholder="Your name" />
+        <input name="name" required maxLength={100} autoComplete="name" placeholder="Your name" />
       </label>
 
       <label>
@@ -65,6 +91,7 @@ export default function ContactForm() {
           name="email"
           type="email"
           required
+          maxLength={200}
           autoComplete="email"
           placeholder="you@company.com"
         />
@@ -92,6 +119,7 @@ export default function ContactForm() {
         Estimated budget
         <input
           name="budget"
+          maxLength={80}
           value={values.budget}
           onChange={(e) => setValues({ ...values, budget: e.target.value })}
           placeholder="e.g. $2,000 – $4,000"
@@ -105,6 +133,7 @@ export default function ContactForm() {
           value={values.message}
           onChange={(e) => setValues({ ...values, message: e.target.value })}
           required
+          maxLength={3500}
           rows={4}
           placeholder="Goals, audience, key features, deadline…"
         />
@@ -118,6 +147,11 @@ export default function ContactForm() {
         <p className="form-status" data-state={status.state} role="status">
           {status.state === 'ok' && <span aria-hidden="true">✓</span>}
           {status.text}
+          {status.mailto && (
+            <a className="tlink" href={status.mailto}>
+              Send it by email instead →
+            </a>
+          )}
         </p>
       )}
     </form>

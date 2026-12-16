@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hdung7903.id.vn/sitemap.xml
+Sitemap: https://portfolio.hdung7903.id.vn/sitemap.xml

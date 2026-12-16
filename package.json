@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "generate-favicons": "node generate-favicons.js"
+    "lint": "eslint"
   },
   "dependencies": {
     "@types/three": "^0.184.1",
