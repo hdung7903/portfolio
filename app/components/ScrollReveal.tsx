@@ -3,7 +3,15 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect } from 'react';
 
-/** Everything that should fade in as it scrolls into view. The hero has its own entry. */
+/** Where each kind of block comes from; the first match wins, default is 'up'. */
+const EFFECTS: [string, string][] = [
+  ['.rail, .faq-item, .contact-grid > div:first-child > *', 'left'],
+  ['.timeline-item, .contact-form, .clink', 'right'],
+  ['.tile, .cs-arch-card', 'flip'],
+  ['.project-card, .stat-item, .cs-shot', 'zoom'],
+];
+
+/** Everything that should animate as it scrolls into view. The hero has its own entry. */
 const TARGETS = [
   '.rail',
   '.h2',
@@ -32,14 +40,18 @@ const TARGETS = [
   '.footer-inner',
 ].join(',');
 
-const STAGGER_MS = 90;
+const STAGGER_MS = 130;
+/** Long enough for the slowest entrance, including staggered heading words. */
+const SETTLE_MS = 2200;
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
- * Hides elements below the fold and plays them in when they are reached.
+ * All scroll motion that needs script:
+ *  - blocks enter from their side, and replay after leaving below the screen
+ *  - each section exposes its progress as --enter and --pass for CSS
+ *  - project cards report how far the next one covers them (--cover)
  * Nothing is hidden until this runs, so the page stays readable without JS.
- * A CSS animation is used, not a transition, so it can't collide with the
- * hover transitions the cards set on themselves.
  */
 export default function ScrollReveal() {
   const pathname = usePathname();
@@ -47,42 +59,86 @@ export default function ScrollReveal() {
   useIsomorphicLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(TARGETS));
+    const bands = Array.from(document.querySelectorAll<HTMLElement>('.band'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.projects > .project-card'));
+    const timers = new Map<HTMLElement, number>();
+
     const play = (el: HTMLElement, order: number) => {
-      observer.unobserve(el);
       el.style.setProperty('--anim-delay', `${Math.min(order, 5) * STAGGER_MS}ms`);
       el.dataset.anim = 'in';
+      // 'done' drops the filled animation so hover and stacking styles apply.
+      timers.set(el, window.setTimeout(() => (el.dataset.anim = 'done'), SETTLE_MS));
     };
 
-    const observer = new IntersectionObserver(
+    const enter = new IntersectionObserver(
       (entries) => {
-        // Elements that arrive together play one after another.
         entries
-          .filter((entry) => entry.isIntersecting)
-          .forEach((entry, order) => play(entry.target as HTMLElement, order));
+          .filter((e) => e.isIntersecting && (e.target as HTMLElement).dataset.anim === 'out')
+          .forEach((e, order) => play(e.target as HTMLElement, order));
       },
-      // Fire a little way inside the screen, where the motion can be seen.
-      { rootMargin: '0px 0px -10% 0px' },
+      // Start a little way inside the screen, where the motion can be seen.
+      { rootMargin: '0px 0px -12% 0px' },
     );
 
-    const elements = Array.from(document.querySelectorAll<HTMLElement>(TARGETS));
+    const leave = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        // Gone below the fold: arm it again for the next pass.
+        if (e.isIntersecting || e.boundingClientRect.top < window.innerHeight) continue;
+        const el = e.target as HTMLElement;
+        window.clearTimeout(timers.get(el));
+        el.dataset.anim = 'out';
+      }
+    });
+
     for (const el of elements) {
-      // Already scrolled past (deep link, back navigation): leave it alone.
-      if (el.getBoundingClientRect().bottom < 0) continue;
-      el.dataset.anim = 'out';
-      observer.observe(el);
+      el.dataset.fx = EFFECTS.find(([selector]) => el.matches(selector))?.[1] ?? 'up';
+      el.dataset.anim = el.getBoundingClientRect().bottom < 0 ? 'done' : 'out';
+      enter.observe(el);
+      leave.observe(el);
     }
 
-    // The last few pixels of a page never clear the margin above.
-    const onScroll = () => {
-      const { scrollHeight } = document.documentElement;
-      if (window.scrollY + window.innerHeight < scrollHeight - 4) return;
-      elements.filter((el) => el.dataset.anim === 'out').forEach(play);
+    for (const band of bands) {
+      band.dataset.mark = band.querySelector('.idx')?.textContent ?? '';
+    }
+    cards.forEach((card, i) => card.style.setProperty('--stack', String(i)));
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      for (const band of bands) {
+        const { top, height } = band.getBoundingClientRect();
+        band.style.setProperty('--enter', clamp((vh - top) / (vh * 0.75)).toFixed(3));
+        band.style.setProperty('--pass', clamp((vh - top) / (vh + height)).toFixed(3));
+      }
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        if (!next) return;
+        const a = card.getBoundingClientRect();
+        const gap = next.getBoundingClientRect().top - a.top;
+        card.style.setProperty('--cover', clamp(1 - (gap - 20) / a.height).toFixed(3));
+      });
+
+      // The last few pixels of a page never clear the observer margin.
+      if (window.scrollY + vh >= document.documentElement.scrollHeight - 4) {
+        elements.filter((el) => el.dataset.anim === 'out').forEach(play);
+      }
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+      enter.disconnect();
+      leave.disconnect();
+      timers.forEach((t) => window.clearTimeout(t));
       for (const el of elements) delete el.dataset.anim;
     };
   }, [pathname]);
