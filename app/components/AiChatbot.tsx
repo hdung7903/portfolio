@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { T, useLocale } from './LocaleProvider';
+import { useTr } from './Tx';
 
 type Message = { role: 'user' | 'assistant'; content: string };
 
@@ -49,6 +50,7 @@ const COPY = {
 export default function AiChatbot() {
   const { locale } = useLocale();
   const ui = COPY[locale];
+  const tr = useTr();
 
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
@@ -112,7 +114,7 @@ export default function AiChatbot() {
   return (
     <aside className="ai-chat">
       {open && (
-        <div className="ai-chat-panel" role="dialog" aria-label="AI assistant">
+        <div className="ai-chat-panel" role="dialog" aria-label={tr('AI assistant')}>
           <header className="ai-chat-head">
             <div>
               <span className="orb" aria-hidden="true">
@@ -151,7 +153,7 @@ export default function AiChatbot() {
               placeholder={ui.placeholder}
               aria-label={ui.placeholder}
             />
-            <button disabled={loading} aria-label="Send message">
+            <button disabled={loading} aria-label={tr('Send message')}>
               ↗
             </button>
           </form>

@@ -37,8 +37,8 @@
   --faint:       #8a8880;
 
   /* Type */
-  --font-display: var(--font-instrument-serif), Georgia, serif;
-  --font-body:    var(--font-outfit), system-ui, sans-serif;
+  --font-display: var(--font-display-face), Georgia, serif;
+  --font-body:    var(--font-body-face), system-ui, sans-serif;
   --font-mono:    var(--font-mono-face), ui-monospace, monospace;
 
   /* Space & shape */
@@ -991,13 +991,11 @@ main { display: block; flex: 1 0 auto; }
 .tram-preview .art {
   position: absolute;
   top: 16%;
-  left: 50%;
-  translate: -50% 0;
+  left: calc(50% - 52px); /* not `translate`: the drift animation owns that */
   width: 104px;
   height: 104px;
   border-radius: 50%;
-  border: 3px solid rgba(255,255,255,.07);
-  background: conic-gradient(var(--accent) 0 62%, transparent 62%);
+  background: conic-gradient(var(--accent) 0 62%, rgba(255,255,255,.07) 62%);
   mask: radial-gradient(circle, transparent 42px, #000 43px);
   -webkit-mask: radial-gradient(circle, transparent 42px, #000 43px);
   animation: spin-slow 14s linear infinite;
@@ -1868,8 +1866,9 @@ legend {
   overflow: clip;
   vertical-align: bottom;
   /* Room for descenders inside the clipping box, taken back from layout. */
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  /* and for stacked Vietnamese accents above them */
+  padding-block: 0.14em;
+  margin-block: -0.14em;
 }
 .split-word > span { display: inline-block; }
 
@@ -1889,35 +1888,6 @@ legend {
 
 @supports (animation-timeline: view()) {
   @media not (prefers-reduced-motion: reduce) {
-
-    /* 1 — Blocks rise as they enter the viewport */
-    [data-reveal] {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 18%;
-    }
-    [data-reveal='2'] { animation-range: cover 3% cover 21%; }
-    [data-reveal='3'] { animation-range: cover 6% cover 24%; }
-    [data-reveal='4'] { animation-range: cover 9% cover 27%; }
-
-    /* 2 — Headings unmask upward, line over line */
-    .h2:not(:has(.split-word)),
-    .contact-head,
-    .cs-section-title,
-    .timeline-title {
-      animation: unmask linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 24%;
-    }
-
-    /* 3 — Words in a split heading arrive in sequence */
-    .split-word > span {
-      animation: word-rise linear both;
-      animation-timeline: view();
-      animation-range:
-        cover calc(3% + var(--i, 0) * 2%)
-        cover calc(17% + var(--i, 0) * 2%);
-    }
 
     /* 4 — The section rail draws down as you read through the band */
     .band--split {
@@ -1988,34 +1958,9 @@ legend {
       animation-timeline: scroll(root block);
     }
 
-    /* 11 — Stat rules sweep in under each figure */
-    .stat-item {
-      animation: stat-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 18%;
-    }
-
-    /* 12 — FAQ rows settle one after another */
-    .faq-item {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 18%;
-    }
   }
 }
 
-@keyframes rise {
-  from { opacity: 0; translate: 0 26px; }
-  to   { opacity: 1; translate: 0 0; }
-}
-@keyframes word-rise {
-  from { transform: translateY(100%); }
-  to   { transform: translateY(0); }
-}
-@keyframes unmask {
-  from { clip-path: inset(0 0 100% 0); }
-  to   { clip-path: inset(0 0 -20% 0); }
-}
 @keyframes rail-draw {
   from { transform: scaleY(0); }
   to   { transform: scaleY(1); }
@@ -2036,10 +1981,6 @@ legend {
   from { transform: scaleX(0); }
   to   { transform: scaleX(1); }
 }
-@keyframes stat-in {
-  from { opacity: 0; translate: 0 14px; }
-  to   { opacity: 1; translate: 0 0; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -2058,3 +1999,30 @@ legend {
 /* reserve the 16:9 screenshot area so the caption never sits on top of it */
 .project-preview.tee-preview { min-height: 0; padding-top: calc(56.25% + 0.75rem); }
 @media (max-width: 760px) { .project-preview.erp-preview { min-height: 240px; } }
+
+/* ── REVEAL ON SCROLL (driven by ScrollReveal.tsx) ───────────── */
+[data-anim='out'] { opacity: 0; }
+[data-anim='in'] {
+  animation: appear 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 0ms) both;
+}
+@keyframes appear {
+  from { opacity: 0; translate: 0 40px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+[data-anim='out'] .split-word > span { translate: 0 105%; }
+[data-anim='in'] .split-word > span {
+  animation: word-up 0.7s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--anim-delay, 0ms) + var(--i, 0) * 60ms) both;
+}
+@keyframes word-up {
+  from { translate: 0 105%; }
+  to   { translate: 0 0; }
+}
+
+@media print { [data-anim] { opacity: 1 !important; } }
+
+/* 320px phones: logo, menu and language switch need to fit one row */
+@media (max-width: 360px) {
+  .nav-inner { gap: 0.5rem; }
+  .locale-toggle button { padding-inline: 0.45rem; }
+}

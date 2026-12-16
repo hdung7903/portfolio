@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { Phrase } from '../lib/vi';
+import Tx from './Tx';
 
 interface Props {
   /** Full display string, e.g. "<24h", "100%", "7+", "∞". */
   value: string;
-  label: string;
+  label: Phrase;
 }
 
 /** Splits "<24h" into ["<", 24, "h"]; returns null when there is no number. */
@@ -70,7 +72,7 @@ export default function StatCounter({ value, label }: Props) {
   return (
     <div className="stat-item" ref={ref}>
       <span className="stat-value">{shown}</span>
-      <span className="stat-label">{label}</span>
+      <span className="stat-label"><Tx s={label} /></span>
     </div>
   );
 }

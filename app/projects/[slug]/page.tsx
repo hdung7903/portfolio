@@ -1,26 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Tx from "../../components/Tx";
+import type { Phrase } from "../../lib/vi";
 
 interface ProjectData {
-  title: string;
-  subtitle: string;
+  title: Phrase;
+  subtitle: Phrase;
   num: string;
-  role: string;
-  duration: string;
+  role: Phrase;
+  duration: Phrase;
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
   screenshot?: string;
-  overview: string;
-  features: string[];
+  overview: Phrase;
+  features: Phrase[];
   architecture: {
-    title: string;
-    details: string;
+    title: Phrase;
+    details: Phrase;
   }[];
   challenges?: {
-    problem: string;
-    solution: string;
+    problem: Phrase;
+    solution: Phrase;
   }[];
 }
 
@@ -32,7 +34,6 @@ const PROJECTS_MAP: Record<string, ProjectData> = {
     role: "Fullstack Developer",
     duration: "04/2026 - 05/2026",
     tags: ["Next.js", "TypeScript", "FPT Education", "Tailwind CSS"],
-    liveUrl: "https://tramhoc.fpt.edu.vn",
     overview: "Trạm Học is an immersive online study workspace developed for FPT Education's \"Đợi Mình Là Rực Rỡ\" campaign. It provides students with a peaceful, highly focused digital environment to study, featuring custom Pomodoro timers, interactive sticky notes, atmospheric ambient lo-fi music playlists, and a distractions-free minimalist view to increase efficiency during intense exam periods.",
     features: [
       "Customizable Pomodoro timer with pre-set intervals for session and breaks.",
@@ -189,24 +190,24 @@ export default async function ProjectDetail({ params }: { params: Params }) {
     <div className="case-study-container">
       <div className="case-study-hero">
         <Link href="/#work" className="back-link" transitionTypes={["nav-back"]}>
-          ← Back to work
+          <Tx s={"← Back to work"} />
         </Link>
         <div className="cs-header">
           <span className="cs-num">{project.num}</span>
           <h1 className="cs-title">{project.title}</h1>
-          <p className="cs-subtitle">{project.subtitle}</p>
+          <p className="cs-subtitle"><Tx s={project.subtitle} /></p>
         </div>
         <div className="cs-meta-grid">
           <div>
-            <span className="cs-meta-label">Role</span>
-            <span className="cs-meta-val">{project.role}</span>
+            <span className="cs-meta-label"><Tx s={"Role"} /></span>
+            <span className="cs-meta-val"><Tx s={project.role} /></span>
           </div>
           <div>
-            <span className="cs-meta-label">Duration</span>
-            <span className="cs-meta-val">{project.duration}</span>
+            <span className="cs-meta-label"><Tx s={"Duration"} /></span>
+            <span className="cs-meta-val"><Tx s={project.duration} /></span>
           </div>
           <div>
-            <span className="cs-meta-label">Tech Stack</span>
+            <span className="cs-meta-label"><Tx s={"Tech Stack"} /></span>
             <div className="cs-meta-tags">
               {project.tags.map((tag) => (
                 <span key={tag} className="ptag">
@@ -220,8 +221,8 @@ export default async function ProjectDetail({ params }: { params: Params }) {
 
       <div className="case-study-body">
         <div className="cs-section" data-reveal="">
-          <h2 className="cs-section-title">Overview</h2>
-          <p className="cs-section-text">{project.overview}</p>
+          <h2 className="cs-section-title"><Tx s={"Overview"} /></h2>
+          <p className="cs-section-text"><Tx s={project.overview} /></p>
           {project.screenshot && (
             <Image
               className="cs-shot"
@@ -240,7 +241,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
                 rel="noopener noreferrer"
                 className="btn-primary"
               >
-                ↗ Visit Live Site
+                <Tx s={"↗ Visit Live Site"} />
               </a>
             )}
             {project.githubUrl && (
@@ -250,30 +251,30 @@ export default async function ProjectDetail({ params }: { params: Params }) {
                 rel="noopener noreferrer"
                 className="btn-ghost"
               >
-                ↗ View Repository
+                <Tx s={"↗ View Repository"} />
               </a>
             )}
           </div>
         </div>
 
         <div className="cs-section" data-reveal="">
-          <h2 className="cs-section-title">Core Features</h2>
+          <h2 className="cs-section-title"><Tx s={"Core Features"} /></h2>
           <ul className="cs-list">
             {project.features.map((feat, index) => (
               <li key={index} className="cs-list-item">
-                {feat}
+                <Tx s={feat} />
               </li>
             ))}
           </ul>
         </div>
 
         <div className="cs-section" data-reveal="">
-          <h2 className="cs-section-title">Technical Architecture</h2>
+          <h2 className="cs-section-title"><Tx s={"Technical Architecture"} /></h2>
           <div className="cs-arch-grid">
             {project.architecture.map((arch, index) => (
               <div key={index} className="cs-arch-card">
-                <h3 className="cs-arch-card-title">{arch.title}</h3>
-                <p className="cs-arch-card-text">{arch.details}</p>
+                <h3 className="cs-arch-card-title"><Tx s={arch.title} /></h3>
+                <p className="cs-arch-card-text"><Tx s={arch.details} /></p>
               </div>
             ))}
           </div>
@@ -281,17 +282,17 @@ export default async function ProjectDetail({ params }: { params: Params }) {
 
         {project.challenges && (
           <div className="cs-section" data-reveal="">
-            <h2 className="cs-section-title">Challenges &amp; Solutions</h2>
+            <h2 className="cs-section-title"><Tx s={"Challenges & Solutions"} /></h2>
             <div className="cs-challenges">
               {project.challenges.map((ch, index) => (
                 <div key={index} className="cs-challenge-card">
                   <div className="cs-challenge-block">
-                    <span className="cs-block-label label-problem">Challenge</span>
-                    <p className="cs-block-text">{ch.problem}</p>
+                    <span className="cs-block-label label-problem"><Tx s={"Challenge"} /></span>
+                    <p className="cs-block-text"><Tx s={ch.problem} /></p>
                   </div>
                   <div className="cs-challenge-block">
-                    <span className="cs-block-label label-solution">Solution</span>
-                    <p className="cs-block-text">{ch.solution}</p>
+                    <span className="cs-block-label label-solution"><Tx s={"Solution"} /></span>
+                    <p className="cs-block-text"><Tx s={ch.solution} /></p>
                   </div>
                 </div>
               ))}
@@ -302,11 +303,11 @@ export default async function ProjectDetail({ params }: { params: Params }) {
 
       <div className="case-study-footer">
         <Link href="/#work" className="btn-ghost">
-          ← Back to work
+          <Tx s={"← Back to work"} />
         </Link>
         <div className="case-project-nav">
-          <Link href={`/projects/${previousSlug}`} className="case-project-link">← Previous: {PROJECTS_MAP[previousSlug].title}</Link>
-          <Link href={`/projects/${nextSlug}`} className="case-project-link">Next: {PROJECTS_MAP[nextSlug].title} →</Link>
+          <Link href={`/projects/${previousSlug}`} className="case-project-link"><Tx s="← Previous:" /> {PROJECTS_MAP[previousSlug].title}</Link>
+          <Link href={`/projects/${nextSlug}`} className="case-project-link"><Tx s="Next:" /> {PROJECTS_MAP[nextSlug].title} →</Link>
         </div>
       </div>
     </div>

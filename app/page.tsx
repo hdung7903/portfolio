@@ -7,6 +7,7 @@ import ContactForm from "./components/ContactForm";
 import StatCounter from "./components/StatCounter";
 import HeroCta from "./components/HeroCta";
 import SplitText from "./components/SplitText";
+import Tx from "./components/Tx";
 import {
   MarkPage,
   MarkApp,
@@ -71,7 +72,7 @@ const PROCESS = [
     title: "Ship & hand over",
     desc: "CI/CD, metadata, and analytics go in before launch. Then you get the repository, the docs, and the deployment, all in your own accounts.",
   },
-];
+] as const;
 
 const SERVICES = [
   {
@@ -98,7 +99,7 @@ const SERVICES = [
     title: "Mobile app",
     desc: "iOS and Android from one React Native codebase, built with Expo so you can push updates without waiting on review.",
   },
-];
+] as const;
 
 const PILLARS = [
   {
@@ -121,14 +122,14 @@ const PILLARS = [
     title: "You own everything",
     desc: "The code, the docs, and the deploy config live in your accounts from day one. Nothing is rented back to you.",
   },
-];
+] as const;
 
 const STATS = [
   { value: "<24h", label: "Response time" },
   { value: "100%", label: "Code ownership" },
   { value: "7+", label: "Years coding" },
   { value: "∞", label: "Post-launch support" },
-];
+] as const;
 
 const FAQS = [
   {
@@ -151,7 +152,7 @@ const FAQS = [
     q: "Can you work with my existing team or codebase?",
     a: "Yes. I will follow your conventions rather than impose mine, and work through whatever review process you already have. I am equally happy owning a build outright.",
   },
-];
+] as const;
 
 export default function Home() {
   const personJsonLd = {
@@ -197,7 +198,7 @@ export default function Home() {
           <h1>
             <span className="reveal-wrap">
               <span className="reveal-line" style={{ "--delay": "0" } as CSSProperties}>
-                Frontend
+                <Tx s={"Frontend"} />
               </span>
             </span>
             <span className="reveal-wrap">
@@ -216,25 +217,24 @@ export default function Home() {
           </h1>
 
           <p className="hero-sub">
-            FPT University graduate specialising in{" "}
-            <strong>JavaScript and TypeScript</strong>. I build clean, performant
-            web applications — from polished UIs to scalable APIs.
+            <Tx s={"FPT University graduate specialising in"} />{" "}
+            <strong><Tx s={"JavaScript and TypeScript"} /></strong><Tx s={". I build clean, performant web applications — from polished UIs to scalable APIs."} />
           </p>
 
           <HeroCta />
 
           <dl className="hero-meta">
             <div>
-              <dt>Based in</dt>
-              <dd>Vietnam · Remote</dd>
+              <dt><Tx s={"Based in"} /></dt>
+              <dd><Tx s={"Vietnam · Remote"} /></dd>
             </div>
             <div>
-              <dt>Focus</dt>
+              <dt><Tx s={"Focus"} /></dt>
               <dd>Next.js · Node.js</dd>
             </div>
             <div>
-              <dt>Status</dt>
-              <dd>Taking projects</dd>
+              <dt><Tx s={"Status"} /></dt>
+              <dd><Tx s={"Taking projects"} /></dd>
             </div>
           </dl>
         </div>
@@ -245,13 +245,13 @@ export default function Home() {
           </div>
 
           <div className="stack-head">
-            <span>Tech stack</span>
-            <em>{FRONTEND.length + BACKEND.length} tools</em>
+            <span><Tx s={"Tech stack"} /></span>
+            <em>{FRONTEND.length + BACKEND.length} <Tx s="tools" /></em>
           </div>
 
           <div className="stack-groups">
             <div className="stack-group">
-              <p>Frontend</p>
+              <p><Tx s={"Frontend"} /></p>
               <div className="chip-row">
                 {FRONTEND.map((skill, i) => (
                   <span
@@ -265,7 +265,7 @@ export default function Home() {
               </div>
             </div>
             <div className="stack-group">
-              <p>Backend &amp; DevOps</p>
+              <p><Tx s={"Backend & DevOps"} /></p>
               <div className="chip-row">
                 {BACKEND.map((skill, i) => (
                   <span
@@ -303,42 +303,37 @@ export default function Home() {
       <section className="band band--split" id="experience">
         <div className="rail">
           <p className="eyebrow">
-            Experience
+            <Tx s={"Experience"} />
             <span className="idx">01</span>
           </p>
           <p className="rail-note">
-            A degree, then client work. Dates and places, no padding.
+            <Tx s={"A degree, then client work. Dates and places, no padding."} />
           </p>
         </div>
 
         <div>
           <h2 className="h2">
-            <SplitText>Four years studying. Then straight into shipping.</SplitText>
+            <SplitText s="Four years studying. Then straight into shipping." />
           </h2>
 
         <div className="timeline">
           <div className="timeline-item" data-reveal="">
             <div className="timeline-dot" />
-            <p className="timeline-date">2024 — Present</p>
-            <h3 className="timeline-title">Freelance Fullstack Developer</h3>
-            <h4 className="timeline-org">Remote · Global</h4>
+            <p className="timeline-date"><Tx s={"2024 — Present"} /></p>
+            <h3 className="timeline-title"><Tx s={"Freelance Fullstack Developer"} /></h3>
+            <h4 className="timeline-org"><Tx s={"Remote · Global"} /></h4>
             <p className="timeline-desc">
-              Client work in Next.js, React, and Node.js: web apps and landing
-              pages, deployed and maintained. Most of the work goes into the
-              parts people notice second, like how fast the first paint is and
-              whether the layout survives a 320px screen.
+              <Tx s={"Client work in Next.js, React, and Node.js: web apps and landing pages, deployed and maintained. Most of the work goes into the parts people notice second, like how fast the first paint is and whether the layout survives a 320px screen."} />
             </p>
           </div>
 
           <div className="timeline-item" data-reveal="2">
             <div className="timeline-dot" />
             <p className="timeline-date">2021 — 2025</p>
-            <h3 className="timeline-title">B.S. Software Engineering</h3>
-            <h4 className="timeline-org">FPT University</h4>
+            <h3 className="timeline-title"><Tx s={"B.S. Software Engineering"} /></h3>
+            <h4 className="timeline-org"><Tx s={"FPT University"} /></h4>
             <p className="timeline-desc">
-              Software engineering, web technologies, databases, and
-              distributed systems. I took on commercial work alongside
-              coursework from the second year on.
+              <Tx s={"Software engineering, web technologies, databases, and distributed systems. I took on commercial work alongside coursework from the second year on."} />
             </p>
           </div>
         </div>
@@ -349,42 +344,38 @@ export default function Home() {
       <section className="band band--split" id="work">
         <div className="rail">
           <p className="eyebrow">
-            Selected work
+            <Tx s={"Selected work"} />
             <span className="idx">02</span>
           </p>
           <p className="rail-note">
-            A campaign site, a storefront, and an enterprise platform. Each
-            needed a different answer.
+            <Tx s={"A campaign site, a storefront, and an enterprise platform. Each needed a different answer."} />
           </p>
         </div>
 
         <div>
           <h2 className="h2">
-            <SplitText>Three builds, three different problems.</SplitText>
+            <SplitText s="Three builds, three different problems." />
           </h2>
 
         <div className="projects">
           <ProjectCard>
             <div
               className="project-preview tram-preview"
-              aria-label="Trạm Học — focus session preview"
+              aria-label="Trạm Học"
             >
               <i className="art" aria-hidden="true" />
-              <span>08:25 · focus session</span>
-              <strong>Trạm Học</strong>
-              <i>lo-fi · pomodoro · sticky notes</i>
+              <span><Tx s={"08:25 · focus session"} /></span>
+              <strong><Tx s={"Trạm Học"} /></strong>
+              <i><Tx s={"lo-fi · pomodoro · sticky notes"} /></i>
             </div>
 
             <div className="project-body">
               <div className="project-head">
                 <span className="project-num">01</span>
-                <h3 className="project-title">Trạm Học</h3>
+                <h3 className="project-title"><Tx s={"Trạm Học"} /></h3>
               </div>
               <p className="project-desc">
-                A study workspace for FPT Education&apos;s &quot;Đợi Mình Là
-                Rực Rỡ&quot; campaign. Pomodoro timer, lo-fi player, and sticky
-                notes, all of which survive a page reload, because students kept
-                losing sessions during exam week.
+                <Tx s={"A study workspace for FPT Education's \"Đợi Mình Là Rực Rỡ\" campaign. Pomodoro timer, lo-fi player, and sticky notes, all of which survive a page reload, because students kept losing sessions during exam week."} />
               </p>
               <div className="project-tags">
                 <span className="ptag">Next.js</span>
@@ -393,20 +384,12 @@ export default function Home() {
                 <span className="ptag">Tailwind CSS</span>
               </div>
               <div className="project-links">
-                <a
-                  className="plink featured"
-                  href="https://tramhoc.fpt.edu.vn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Live site ↗
-                </a>
                 <Link
-                  className="plink"
+                  className="plink featured"
                   href="/projects/tram-hoc"
                   transitionTypes={["nav-forward"]}
                 >
-                  Case study →
+                  <Tx s={"Case study →"} />
                 </Link>
               </div>
             </div>
@@ -415,21 +398,19 @@ export default function Home() {
           <ProjectCard>
             <div
               className="project-preview tee-preview"
-              aria-label="TeeCraft — design studio"
+              aria-label="TeeCraft"
             >
-              <strong>Draw it, wear it</strong>
-              <i>prompt · canvas · checkout</i>
+              <strong><Tx s={"Draw it, wear it"} /></strong>
+              <i><Tx s={"prompt · canvas · checkout"} /></i>
             </div>
 
             <div className="project-body">
               <div className="project-head">
                 <span className="project-num">02</span>
-                <h3 className="project-title">TeeCraft</h3>
+                <h3 className="project-title"><Tx s={"TeeCraft"} /></h3>
               </div>
               <p className="project-desc">
-                A T-shirt store with its own design studio: describe an idea or
-                upload a photo, let AI turn it into artwork, place it on the
-                shirt, and order it.
+                <Tx s={"A T-shirt store with its own design studio: describe an idea or upload a photo, let AI turn it into artwork, place it on the shirt, and order it."} />
               </p>
               <div className="project-tags">
                 <span className="ptag">Next.js</span>
@@ -444,7 +425,7 @@ export default function Home() {
                   href="/projects/teecraft"
                   transitionTypes={["nav-forward"]}
                 >
-                  Case study →
+                  <Tx s={"Case study →"} />
                 </Link>
                 <a
                   className="plink"
@@ -461,7 +442,7 @@ export default function Home() {
           <ProjectCard>
             <div
               className="project-preview erp-preview"
-              aria-label="ERP Template — dashboard preview"
+              aria-label="ERP Template"
             >
               <i className="art" aria-hidden="true">
                 {[38, 62, 48, 88, 55, 72, 44].map((h, i) => (
@@ -471,21 +452,18 @@ export default function Home() {
                   />
                 ))}
               </i>
-              <span>Team overview</span>
-              <strong>12 tasks in progress</strong>
-              <i>HR · Projects · Calendar</i>
+              <span><Tx s={"Team overview"} /></span>
+              <strong><Tx s={"12 tasks in progress"} /></strong>
+              <i><Tx s={"HR · Projects · Calendar"} /></i>
             </div>
 
             <div className="project-body">
               <div className="project-head">
                 <span className="project-num">03</span>
-                <h3 className="project-title">ERP Template</h3>
+                <h3 className="project-title"><Tx s={"ERP Template"} /></h3>
               </div>
               <p className="project-desc">
-                HR, Scrum boards, internal chat, and a shared calendar in one
-                system. A Spring Boot modular monolith behind a Next.js
-                dashboard: one deploy unit, but module boundaries strict enough
-                to split later if it ever needs to be.
+                <Tx s={"HR, Scrum boards, internal chat, and a shared calendar in one system. A Spring Boot modular monolith behind a Next.js dashboard: one deploy unit, but module boundaries strict enough to split later if it ever needs to be."} />
               </p>
               <div className="project-tags">
                 <span className="ptag">Next.js</span>
@@ -501,7 +479,7 @@ export default function Home() {
                   href="/projects/erp-template"
                   transitionTypes={["nav-forward"]}
                 >
-                  Case study →
+                  <Tx s={"Case study →"} />
                 </Link>
               </div>
             </div>
@@ -514,18 +492,17 @@ export default function Home() {
       <section className="band band--split" id="process">
         <div className="rail">
           <p className="eyebrow">
-            How it works
+            <Tx s={"How it works"} />
             <span className="idx">03</span>
           </p>
           <p className="rail-note">
-            Every stage ends in something you can open and judge for
-            yourself.
+            <Tx s={"Every stage ends in something you can open and judge for yourself."} />
           </p>
         </div>
 
         <div>
           <h2 className="h2">
-            <SplitText>Plan it, build it, hand it over.</SplitText>
+            <SplitText s="Plan it, build it, hand it over." />
           </h2>
 
         <div className="grid-3">
@@ -536,9 +513,9 @@ export default function Home() {
               data-num={item.num}
               data-reveal={i ? String(i + 1) : ""}
             >
-              <p className="tile-kicker">Step {item.num}</p>
-              <h3 className="tile-title">{item.title}</h3>
-              <p className="tile-desc">{item.desc}</p>
+              <p className="tile-kicker"><Tx s="Step" /> {item.num}</p>
+              <h3 className="tile-title"><Tx s={item.title} /></h3>
+              <p className="tile-desc"><Tx s={item.desc} /></p>
             </div>
           ))}
         </div>
@@ -551,18 +528,17 @@ export default function Home() {
       <section className="band band--split" id="services">
         <div className="rail">
           <p className="eyebrow">
-            What I offer
+            <Tx s={"What I offer"} />
             <span className="idx">05</span>
           </p>
           <p className="rail-note">
-            These are real starting prices. The estimator above will get you
-            closer.
+            <Tx s={"These are real starting prices. The estimator above will get you closer."} />
           </p>
         </div>
 
         <div>
           <h2 className="h2">
-            <SplitText>Four things I build well.</SplitText>
+            <SplitText s="Four things I build well." />
           </h2>
 
         <div className="grid-2">
@@ -575,9 +551,9 @@ export default function Home() {
               <span className="tile-icon">
                 <item.Mark />
               </span>
-              <p className="tile-kicker">{item.kicker}</p>
-              <h3 className="tile-title">{item.title}</h3>
-              <p className="tile-desc">{item.desc}</p>
+              <p className="tile-kicker"><Tx s={item.kicker} /></p>
+              <h3 className="tile-title"><Tx s={item.title} /></h3>
+              <p className="tile-desc"><Tx s={item.desc} /></p>
             </div>
           ))}
         </div>
@@ -588,17 +564,17 @@ export default function Home() {
       <section className="band band--split" id="why">
         <div className="rail">
           <p className="eyebrow">
-            Why work with me
+            <Tx s={"Why work with me"} />
             <span className="idx">06</span>
           </p>
           <p className="rail-note">
-            What tends to matter six months after launch.
+            <Tx s={"What tends to matter six months after launch."} />
           </p>
         </div>
 
         <div>
           <h2 className="h2">
-            <SplitText>What you actually get.</SplitText>
+            <SplitText s="What you actually get." />
           </h2>
 
           <div className="grid-4">
@@ -611,8 +587,8 @@ export default function Home() {
                 <span className="tile-icon">
                   <item.Mark />
                 </span>
-                <h3 className="tile-title">{item.title}</h3>
-                <p className="tile-desc">{item.desc}</p>
+                <h3 className="tile-title"><Tx s={item.title} /></h3>
+                <p className="tile-desc"><Tx s={item.desc} /></p>
               </div>
             ))}
           </div>
@@ -629,39 +605,38 @@ export default function Home() {
       <section className="band band--split" id="faq">
         <div className="rail">
           <p className="eyebrow">
-            FAQ
+            <Tx s={"FAQ"} />
             <span className="idx">07</span>
           </p>
           <p className="rail-note">
-            If yours is not here, the assistant in the corner can answer it.
+            <Tx s={"If yours is not here, ask it through the contact form."} />
           </p>
         </div>
 
         <div>
           <h2 className="h2">
-            <SplitText>The questions I get asked most.</SplitText>
+            <SplitText s="The questions I get asked most." />
           </h2>
 
         <div className="faq-list">
           {FAQS.map(({ q, a }) => (
             <details className="faq-item" key={q}>
               <summary>
-                {q}
+                <Tx s={q} />
                 <span className="faq-marker" aria-hidden="true" />
               </summary>
-              <p className="faq-answer">{a}</p>
+              <p className="faq-answer"><Tx s={a} /></p>
             </details>
           ))}
           <details className="faq-item">
             <summary>
-              How do we get started?
+              <Tx s={"How do we get started?"} />
               <span className="faq-marker" aria-hidden="true" />
             </summary>
             <p className="faq-answer">
-              Just <a className="tlink" href="#contact">send me a message</a>{" "}
-              describing your idea. We&apos;ll talk through the goals, I&apos;ll
-              suggest an approach and a quote, and once it works for you, we
-              begin.
+              <Tx s="Just" />{" "}
+              <a className="tlink" href="#contact"><Tx s="send me a message" /></a>{" "}
+              <Tx s={"describing your idea. We'll talk through the goals, I'll suggest an approach and a quote, and once it works for you, we begin."} />
             </p>
           </details>
         </div>
@@ -671,23 +646,21 @@ export default function Home() {
       {/* ── CONTACT ────────────────────────────────────────── */}
       <section className="band" id="contact">
         <p className="eyebrow" style={{ marginBottom: "2.5rem" }}>
-          Contact
+          <Tx s={"Contact"} />
           <span className="idx">08</span>
         </p>
 
         <div className="contact-grid">
           <div>
             <h2 className="contact-head">
-              Let&apos;s build
+              <Tx s={"Let's build"} />
               <br />
-              something
+              <Tx s={"something"} />
               <br />
-              <em className="accent-word">together.</em>
+              <em className="accent-word"><Tx s="together." /></em>
             </h2>
             <p className="contact-sub">
-              Freelance projects, short contracts, or full-time. Tell me what
-              you are building and I will reply within a day, even if it is to
-              say I am not the right fit.
+              <Tx s={"Freelance projects, short contracts, or full-time. Tell me what you are building and I will reply within a day, even if it is to say I am not the right fit."} />
             </p>
 
             <div className="contact-trust">
@@ -695,19 +668,19 @@ export default function Home() {
                 <span className="check" aria-hidden="true">
                   ✓
                 </span>
-                Free initial consultation — no commitment
+                <Tx s={"Free initial consultation — no commitment"} />
               </span>
               <span className="trust-line">
                 <span className="check" aria-hidden="true">
                   ✓
                 </span>
-                Clear, fixed quote before any work begins
+                <Tx s={"Clear, fixed quote before any work begins"} />
               </span>
               <span className="trust-line">
                 <span className="check" aria-hidden="true">
                   ✓
                 </span>
-                Full code ownership handed over on delivery
+                <Tx s={"Full code ownership handed over on delivery"} />
               </span>
             </div>
           </div>
@@ -718,8 +691,36 @@ export default function Home() {
             <div className="contact-links">
               <a className="clink" href="mailto:leduyhoangdung6i@gmail.com">
                 <span>
-                  <span className="clink-label">Email</span>
+                  <span className="clink-label"><Tx s={"Email"} /></span>
                   <span className="clink-val">leduyhoangdung6i@gmail.com</span>
+                </span>
+                <span className="clink-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+              <a
+                className="clink"
+                href="https://zalo.me/0395081725"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  <span className="clink-label">Zalo</span>
+                  <span className="clink-val">0395 081 725</span>
+                </span>
+                <span className="clink-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+              <a
+                className="clink"
+                href="https://t.me/+84395081725"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  <span className="clink-label">Telegram</span>
+                  <span className="clink-val">0395 081 725</span>
                 </span>
                 <span className="clink-arrow" aria-hidden="true">
                   ↗

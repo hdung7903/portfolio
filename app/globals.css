@@ -34,12 +34,13 @@
 
 /* ── Language swap ─────────────────────────────────────────────
    Translated labels carry view-transition-name + class "swap", so only
-   those words animate. The root snapshot is held still: everything else
-   on the page is identical across the two states. */
-html:active-view-transition-type(locale-swap)::view-transition-old(root),
+   those words animate. The rest of the page crossfades, since
+   body copy changes too. */
+html:active-view-transition-type(locale-swap)::view-transition-old(root) {
+  animation: 180ms ease-in both vt-fade-out;
+}
 html:active-view-transition-type(locale-swap)::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+  animation: 320ms ease-out 100ms both vt-fade-in;
 }
 
 ::view-transition-group(.swap) {

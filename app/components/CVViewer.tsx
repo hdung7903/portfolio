@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { T } from './LocaleProvider';
+import Tx, { useTr } from './Tx';
 
 export default function CVViewer() {
   const [isOpen, setIsOpen] = useState(false);
+  const tr = useTr();
 
   // Escape to dismiss, and stop the page behind from scrolling.
   useEffect(() => {
@@ -32,7 +34,7 @@ export default function CVViewer() {
           className="cv-overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="CV preview"
+          aria-label={tr('CV preview')}
           onClick={(e) => {
             if (e.target === e.currentTarget) setIsOpen(false);
           }}
@@ -42,12 +44,12 @@ export default function CVViewer() {
               <span className="cv-modal-title">Hoàng Dũng — CV</span>
               <div className="cv-modal-actions">
                 <a className="cv-download" href="/cv.pdf" download>
-                  Download PDF ↓
+                  <Tx s={"Download PDF ↓"} />
                 </a>
                 <button
                   className="cv-close"
                   onClick={() => setIsOpen(false)}
-                  aria-label="Close CV preview"
+                  aria-label={tr('Close CV preview')}
                   autoFocus
                 >
                   ✕

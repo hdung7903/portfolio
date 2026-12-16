@@ -1,30 +1,23 @@
-import type { CSSProperties } from 'react';
+'use client';
 
-interface Props {
-  children: string;
-  className?: string;
-  /** Word index to start counting from, so adjacent headings stay in sequence. */
-  offset?: number;
-}
+import { Fragment, type CSSProperties } from 'react';
+import type { Phrase } from '../lib/vi';
+import { useTr } from './Tx';
 
-/**
- * Splits a heading into per-word spans so each word can be masked and lifted
- * on its own scroll range. Pure markup — no client JS, no layout measurement.
- */
-export default function SplitText({ children, className, offset = 0 }: Props) {
-  const words = children.split(' ');
+/** Splits a heading into per-word spans so each word can lift in separately. */
+export default function SplitText({ s }: { s: Phrase }) {
+  const words = useTr()(s).split(' ');
 
   return (
-    <span className={className}>
+    <span>
       {words.map((word, i) => (
-        <span
-          key={`${word}-${i}`}
-          className="split-word"
-          style={{ '--i': String(i + offset) } as CSSProperties}
-        >
-          <span>{word}</span>
-          {i < words.length - 1 ? ' ' : ''}
-        </span>
+        // The space sits outside the inline-block, where it can't be trimmed.
+        <Fragment key={`${word}-${i}`}>
+          <span className="split-word" style={{ '--i': String(i) } as CSSProperties}>
+            <span>{word}</span>
+          </span>
+          {i < words.length - 1 ? ' ' : ''}
+        </Fragment>
       ))}
     </span>
   );

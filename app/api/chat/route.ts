@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { CHAT_ENABLED } from '../../lib/features';
 import { clientIp, rateLimit } from '../../lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
@@ -37,6 +38,8 @@ function toContents(messages: unknown): Turn[] {
 }
 
 export async function POST(request: Request) {
+  if (!CHAT_ENABLED) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+
   const body = await request.json().catch(() => null);
   const latest = body?.messages?.at?.(-1);
   const message = latest?.content;

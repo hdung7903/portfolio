@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { T, useLocale, type TranslationKey } from './LocaleProvider';
+import { useTr } from './Tx';
 
 const NAV_LINKS: { id: string; key: TranslationKey }[] = [
   { id: 'stack', key: 'navStack' },
@@ -16,6 +17,7 @@ const NAV_LINKS: { id: string; key: TranslationKey }[] = [
 
 export default function SiteNav() {
   const { locale, setLocale } = useLocale();
+  const tr = useTr();
   const [activeId, setActiveId] = useState('');
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -78,7 +80,7 @@ export default function SiteNav() {
             <span />
             <span />
           </i>
-          {open ? 'Close' : 'Menu'}
+          {tr(open ? 'Close' : 'Menu')}
         </button>
 
         <div className={`nav-links${open ? ' is-open' : ''}`} id="primary-navigation">

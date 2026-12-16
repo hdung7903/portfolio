@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Tx from './components/Tx';
 
 export default function ErrorPage({
   error,
@@ -16,13 +17,13 @@ export default function ErrorPage({
   return (
     <div className="not-found-container">
       <div className="not-found-content">
-        <h1 className="not-found-title">Something broke on this page</h1>
+        <h1 className="not-found-title"><Tx s={"Something broke on this page"} /></h1>
         <p className="not-found-desc">
-          Trying again usually fixes it. If it doesn&apos;t, email
+          <Tx s="Trying again usually fixes it. If it doesn't, email" />{' '}
           leduyhoangdung6i@gmail.com.
         </p>
         <button className="btn-primary" onClick={() => retry()}>
-          Try again
+          <Tx s={"Try again"} />
         </button>
       </div>
     </div>
