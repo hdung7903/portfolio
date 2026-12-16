@@ -1,10 +1,125 @@
 'use client';
 
-import { FormEvent, useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+
+type Values = { projectType: string; budget: string; message: string };
+type Status = { state: 'idle' | 'sending' | 'ok' | 'error'; text: string };
+
+const EMPTY: Values = { projectType: '', budget: '', message: '' };
+
 export default function ContactForm() {
-  const [status, setStatus] = useState('');
-  const [values, setValues] = useState({ projectType: '', budget: '', message: '' });
-  useEffect(() => { const applyEstimate = (event: Event) => setValues((event as CustomEvent<typeof values>).detail); window.addEventListener('portfolio-estimate', applyEstimate); return () => window.removeEventListener('portfolio-estimate', applyEstimate); }, []);
-  async function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); setStatus('Sending…'); const form = new FormData(event.currentTarget); try { const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(form)) }); if (!response.ok) throw new Error(); event.currentTarget.reset(); setStatus('Received — Dũng will reply within 24 hours.'); } catch { setStatus('Could not send right now. Please use the email link alongside this form.'); } }
-  return <form className="contact-form" onSubmit={submit}><label>Name<input name="name" required placeholder="Your name" /></label><label>Email<input name="email" type="email" required placeholder="you@company.com" /></label><label>Project type<select name="projectType" value={values.projectType} onChange={(event) => setValues({ ...values, projectType: event.target.value })}><option value="" disabled>Select an option</option><option>Landing page</option><option>Web application</option><option>Fullstack ERP</option><option>Mobile app</option><option>Other</option></select></label><label>Estimated budget<input name="budget" value={values.budget} onChange={(event) => setValues({ ...values, budget: event.target.value })} placeholder="Choose a range" /></label><label className="form-wide">Tell me a little about it<textarea name="message" value={values.message} onChange={(event) => setValues({ ...values, message: event.target.value })} required rows={4} placeholder="Goals, audience, key features, deadline…" /></label><button className="btn-primary" type="submit">Send project brief →</button>{status && <p className="form-status">{status}</p>}</form>;
+  const [status, setStatus] = useState<Status>({ state: 'idle', text: '' });
+  const [values, setValues] = useState<Values>(EMPTY);
+
+  // The estimator hands a pre-filled brief over through this event.
+  useEffect(() => {
+    const applyEstimate = (event: Event) =>
+      setValues((event as CustomEvent<Values>).detail);
+    window.addEventListener('portfolio-estimate', applyEstimate);
+    return () => window.removeEventListener('portfolio-estimate', applyEstimate);
+  }, []);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    // Keep a reference: `event.currentTarget` is nulled once the handler
+    // returns, so reading it after an await would throw.
+    const form = event.currentTarget;
+    const payload = Object.fromEntries(new FormData(form));
+
+    setStatus({ state: 'sending', text: 'Sending…' });
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+
+      form.reset();
+      setValues(EMPTY);
+      setStatus({
+        state: 'ok',
+        text: 'Received — Dũng will reply within 24 hours.',
+      });
+    } catch {
+      setStatus({
+        state: 'error',
+        text: 'Could not send right now. Please use the email link below.',
+      });
+    }
+  }
+
+  const sending = status.state === 'sending';
+
+  return (
+    <form className="contact-form panel" onSubmit={submit} noValidate={false}>
+      <label>
+        Name
+        <input name="name" required autoComplete="name" placeholder="Your name" />
+      </label>
+
+      <label>
+        Email
+        <input
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="you@company.com"
+        />
+      </label>
+
+      <label>
+        Project type
+        <select
+          name="projectType"
+          value={values.projectType}
+          onChange={(e) => setValues({ ...values, projectType: e.target.value })}
+        >
+          <option value="" disabled>
+            Select an option
+          </option>
+          <option>Landing page</option>
+          <option>Web application</option>
+          <option>Fullstack ERP</option>
+          <option>Mobile app</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label>
+        Estimated budget
+        <input
+          name="budget"
+          value={values.budget}
+          onChange={(e) => setValues({ ...values, budget: e.target.value })}
+          placeholder="e.g. $2,000 – $4,000"
+        />
+      </label>
+
+      <label className="form-wide">
+        Tell me a little about it
+        <textarea
+          name="message"
+          value={values.message}
+          onChange={(e) => setValues({ ...values, message: e.target.value })}
+          required
+          rows={4}
+          placeholder="Goals, audience, key features, deadline…"
+        />
+      </label>
+
+      <button className="btn-primary" type="submit" disabled={sending}>
+        {sending ? 'Sending…' : 'Send project brief →'}
+      </button>
+
+      {status.text && (
+        <p className="form-status" data-state={status.state} role="status">
+          {status.state === 'ok' && <span aria-hidden="true">✓</span>}
+          {status.text}
+        </p>
+      )}
+    </form>
+  );
 }

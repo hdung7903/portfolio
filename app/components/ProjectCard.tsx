@@ -2,53 +2,52 @@
 
 import { useRef, type ReactNode } from 'react';
 
-interface Props {
-  children: ReactNode;
-}
-
-export default function ProjectCard({ children }: Props) {
-  const cardRef = useRef<HTMLDivElement>(null);
+export default function ProjectCard({ children }: { children: ReactNode }) {
+  const cardRef = useRef<HTMLElement>(null);
   const glareRef = useRef<HTMLDivElement>(null);
 
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const onMove = (e: React.MouseEvent<HTMLElement>) => {
     const card = cardRef.current;
     if (!card) return;
     const { left, top, width, height } = card.getBoundingClientRect();
     const x = (e.clientX - left) / width;
     const y = (e.clientY - top) / height;
-    const rx = (y - 0.5) * 13;
-    const ry = (x - 0.5) * -13;
-    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.018, 1.018, 1.018)`;
+    card.style.transform =
+      `perspective(1100px) rotateX(${(y - 0.5) * 6}deg) ` +
+      `rotateY(${(x - 0.5) * -6}deg) scale3d(1.006,1.006,1.006)`;
     if (glareRef.current) {
       glareRef.current.style.background =
-        `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(212,255,0,0.11) 0%, transparent 60%)`;
+        `radial-gradient(circle at ${x * 100}% ${y * 100}%,` +
+        `rgba(212,255,0,0.10) 0%, transparent 55%)`;
     }
   };
 
   const onEnter = () => {
-    if (cardRef.current) cardRef.current.style.transition = 'none';
+    const card = cardRef.current;
+    if (card) card.style.transition = 'border-color .3s, box-shadow .3s';
   };
 
   const onLeave = () => {
     const card = cardRef.current;
     if (card) {
-      card.style.transition = 'transform 0.55s cubic-bezier(0.23,1,0.32,1), background 0.2s';
+      card.style.transition =
+        'transform .6s cubic-bezier(.23,1,.32,1), border-color .3s, box-shadow .3s';
       card.style.transform = '';
-      setTimeout(() => { if (card) card.style.transition = ''; }, 550);
     }
     if (glareRef.current) glareRef.current.style.background = 'transparent';
   };
 
   return (
-    <div
+    <article
       ref={cardRef}
       className="project-card"
+      data-reveal=""
       onMouseMove={onMove}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
     >
       <div ref={glareRef} className="card-glare" aria-hidden="true" />
       {children}
-    </div>
+    </article>
   );
 }

@@ -162,10 +162,11 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (!project) return {};
 
   return {
-    title: `${project.title} — Portfolio Case Study`,
+    title: project.title,
     description: project.subtitle,
+    alternates: { canonical: `https://hdung7903.id.vn/projects/${slug}` },
     openGraph: {
-      title: `${project.title} — Portfolio Case Study`,
+      title: `${project.title} — Hoàng Dũng`,
       description: project.subtitle,
       type: "article",
     }
@@ -187,7 +188,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
   return (
     <div className="case-study-container">
       <div className="case-study-hero">
-        <Link href="/#projects" className="back-link" transitionTypes={["nav-back"]}>
+        <Link href="/#work" className="back-link" transitionTypes={["nav-back"]}>
           ← Back to work
         </Link>
         <div className="cs-header">
@@ -218,7 +219,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
       </div>
 
       <div className="case-study-body">
-        <div className="cs-section">
+        <div className="cs-section" data-reveal="">
           <h2 className="cs-section-title">Overview</h2>
           <p className="cs-section-text">{project.overview}</p>
           <div className="cs-links">
@@ -245,7 +246,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
           </div>
         </div>
 
-        <div className="cs-section">
+        <div className="cs-section" data-reveal="">
           <h2 className="cs-section-title">Core Features</h2>
           <ul className="cs-list">
             {project.features.map((feat, index) => (
@@ -256,7 +257,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
           </ul>
         </div>
 
-        <div className="cs-section">
+        <div className="cs-section" data-reveal="">
           <h2 className="cs-section-title">Technical Architecture</h2>
           <div className="cs-arch-grid">
             {project.architecture.map((arch, index) => (
@@ -268,7 +269,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
           </div>
         </div>
 
-        <div className="cs-section">
+        <div className="cs-section" data-reveal="">
           <h2 className="cs-section-title">Challenges &amp; Solutions</h2>
           <div className="cs-challenges">
             {project.challenges.map((ch, index) => (
@@ -288,7 +289,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
       </div>
 
       <div className="case-study-footer">
-        <Link href="/#projects" className="btn-ghost">
+        <Link href="/#work" className="btn-ghost">
           ← Back to work
         </Link>
         <div className="case-project-nav">
