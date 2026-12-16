@@ -1,50 +1,159 @@
-import "./portfolio.css";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ProjectCard from "./components/ProjectCard";
 import ThreeSphereClient from "./components/ThreeSphereClient";
-import CVViewer from "./components/CVViewer";
 import ProjectEstimator from "./components/ProjectEstimator";
 import ContactForm from "./components/ContactForm";
+import StatCounter from "./components/StatCounter";
+import HeroCta from "./components/HeroCta";
+import { AvailabilityChip, ScrollCue } from "./components/HeroChip";
+
+const FRONTEND = [
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "React Native",
+  "Tailwind CSS",
+  "shadcn/ui",
+  "Ant Design",
+];
+
+const BACKEND = [
+  "Node.js",
+  "NestJS",
+  "Express.js",
+  "PostgreSQL",
+  "MySQL",
+  "MongoDB",
+  "Docker",
+  "CI/CD",
+  "Firebase",
+];
+
+const MARQUEE = [
+  "TypeScript",
+  "Next.js",
+  "React",
+  "Node.js",
+  "NestJS",
+  "PostgreSQL",
+  "Docker",
+  "React Native",
+  "Tailwind",
+  "Spring Boot",
+];
+
+const PROCESS = [
+  {
+    num: "01",
+    title: "Discovery & plan",
+    desc: "Understand the goal, map user needs, pick the stack that fits, and agree milestones so delivery dates are real rather than hopeful.",
+  },
+  {
+    num: "02",
+    title: "Build & refine",
+    desc: "Type-safe TypeScript, considered layouts, accessible components, and performance budgets checked as features land — not bolted on later.",
+  },
+  {
+    num: "03",
+    title: "Ship & hand over",
+    desc: "Automated CI/CD, SEO and metadata tuned, analytics wired up, then a clean handover of code, docs, and deployment.",
+  },
+];
+
+const SERVICES = [
+  {
+    icon: "◈",
+    kicker: "From $600",
+    title: "Landing page",
+    desc: "Conversion-focused pages with clean UI and fast loads. Built in React or Next.js, responsive from 320px up.",
+  },
+  {
+    icon: "◉",
+    kicker: "From $2,200",
+    title: "Web application",
+    desc: "Dashboards, portals, and internal tools with authentication, a real database, and role-based access.",
+  },
+  {
+    icon: "◐",
+    kicker: "From $900",
+    title: "REST API / backend",
+    desc: "APIs with Node.js or NestJS over MongoDB or SQL, JWT auth, validation, and documented endpoints.",
+  },
+  {
+    icon: "◑",
+    kicker: "From $3,000",
+    title: "Mobile app",
+    desc: "Cross-platform iOS and Android with React Native and Expo. One codebase, native feel, OTA updates.",
+  },
+];
+
+const PILLARS = [
+  {
+    icon: "◇",
+    title: "Clear communication",
+    desc: "Regular updates, honest timelines, no jargon. You always know exactly where your project stands.",
+  },
+  {
+    icon: "◆",
+    title: "Production-grade code",
+    desc: "Type-safe TypeScript, tested flows, and clean architecture that you or any future developer can build on.",
+  },
+  {
+    icon: "◈",
+    title: "Performance first",
+    desc: "Fast loads, strong Core Web Vitals, and SEO-ready output — because speed wins both users and rankings.",
+  },
+  {
+    icon: "❖",
+    title: "You own everything",
+    desc: "Full source code, documentation, and a clean handover. No lock-in, no hidden dependencies.",
+  },
+];
+
+const STATS = [
+  { value: "<24h", label: "Response time" },
+  { value: "100%", label: "Code ownership" },
+  { value: "7+", label: "Years coding" },
+  { value: "∞", label: "Post-launch support" },
+];
+
+const FAQS = [
+  {
+    q: "How much does a project cost?",
+    a: "It depends on scope. A landing page, a full web app, and a mobile app are very different efforts. Tell me what you need and I'll send a clear, itemised quote with no surprises — usually within a day.",
+  },
+  {
+    q: "How long will it take?",
+    a: "A polished landing page typically takes 1–2 weeks; a full web app with auth and a database runs 4–8 weeks depending on features. You'll get a milestone-based timeline before we start so you can plan around it.",
+  },
+  {
+    q: "Do I own the code and design?",
+    a: "Yes — completely. On delivery you receive the full source code, documentation, and deployment setup. Everything lives in your repositories and accounts. No vendor lock-in.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "I don't disappear after handover. I offer a support window for fixes and questions, and I'm available for ongoing maintenance or new features whenever you need them.",
+  },
+  {
+    q: "Can you work with my existing team or codebase?",
+    a: "Absolutely. I can join an existing project, follow your conventions, and collaborate through Git, code reviews, and your preferred tools — or take full ownership of a greenfield build.",
+  },
+];
 
 export default function Home() {
-  const jsonLd = {
+  const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Hoàng Dũng",
     alternateName: "hdung7903",
     url: "https://hdung7903.id.vn",
     image: "https://hdung7903.id.vn/og-image.png",
-    sameAs: [
-      "https://github.com/hdung7903",
-      "https://linkedin.com/in/hdung7903",
-    ],
+    sameAs: ["https://github.com/hdung7903", "https://linkedin.com/in/hdung7903"],
     jobTitle: "Frontend & Fullstack Developer",
-    alumniOf: {
-      "@type": "EducationalOrganization",
-      name: "FPT University",
-    },
-    knowsAbout: [
-      "JavaScript",
-      "TypeScript",
-      "HTML / CSS",
-      "React",
-      "Next.js",
-      "React Native",
-      "Tailwind CSS",
-      "shadcn/ui",
-      "Ant Design",
-      "Node.js",
-      "NestJS",
-      "Express.js",
-      "SQL (MySQL, PostgreSQL)",
-      "NoSQL (MongoDB)",
-      "Docker",
-      "CI/CD",
-      "Git",
-      "Firebase",
-      "Web Development",
-    ],
+    alumniOf: { "@type": "EducationalOrganization", name: "FPT University" },
+    knowsAbout: [...FRONTEND, ...BACKEND, "Git", "Web Development"],
     description:
       "FPT University graduate specializing in JavaScript and TypeScript. I build clean, performant web applications — from polished UIs to scalable APIs. Available for freelance.",
     email: "leduyhoangdung6i@gmail.com",
@@ -53,164 +162,90 @@ export default function Home() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "How much does a project cost?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "It depends on scope. A landing page, a full web app, and a mobile app are very different efforts. Tell me what you need and I'll send a clear, itemised quote with no surprises — usually within a day.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How long will it take?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "A polished landing page typically takes 1–2 weeks; a full web app with auth and a database runs 4–8 weeks depending on features. You'll get a milestone-based timeline before we start.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do I own the code and design?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes — completely. On delivery you receive the full source code, documentation, and deployment setup. Everything lives in your repositories and accounts. No vendor lock-in.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What happens after launch?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "I don't disappear after handover. I offer a support window for fixes and questions, and I'm available for ongoing maintenance or new features whenever you need them.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can you work with my existing team or codebase?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Absolutely. I can join an existing project, follow your conventions, and collaborate through Git, code reviews, and your preferred tools — or take full ownership of a greenfield build.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How do we get started?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Just send me a message describing your idea. We'll talk through the goals, I'll suggest an approach and a quote, and once it works for you, we begin.",
-        },
-      },
-    ],
+    mainEntity: FAQS.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
   };
-
-  // Skill lists
-  const frontendSkills = [
-    "JavaScript",
-    "TypeScript",
-    "HTML / CSS",
-    "React",
-    "Next.js",
-    "React Native",
-    "Tailwind CSS",
-    "shadcn/ui",
-    "Ant Design",
-  ];
-
-  const backendSkills = [
-    "Node.js",
-    "NestJS",
-    "Express.js",
-    "SQL: MySQL, PostgreSQL",
-    "NoSQL: MongoDB",
-    "Docker",
-    "CI/CD",
-    "Git",
-    "Firebase",
-  ];
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify([personJsonLd, faqJsonLd]).replace(/</g, "\\u003c"),
         }}
       />
 
-      {/* HERO & SKILLS SECTION */}
-      <div className="hero-section" id="skills">
-        {/* LEFT — Headline + CTA */}
+      {/* ── HERO ───────────────────────────────────────────── */}
+      <section className="hero">
         <div className="hero-left">
-          <div className="hero-tag">
-            <span className="typewriter-text" data-locale="available">Available for freelance</span>
-          </div>
+          <AvailabilityChip />
 
           <h1>
-            <div className="reveal-wrap">
-              <span
-                className="reveal-line"
-                style={{ "--delay": "0" } as CSSProperties}
-              >
+            <span className="reveal-wrap">
+              <span className="reveal-line" style={{ "--delay": "0" } as CSSProperties}>
                 Frontend
               </span>
-            </div>
-            <div className="reveal-wrap">
+            </span>
+            <span className="reveal-wrap">
               <em
-                className="reveal-line"
+                className="reveal-line sheen"
                 style={{ "--delay": "1" } as CSSProperties}
               >
                 &amp; Fullstack
               </em>
-            </div>
-            <div className="reveal-wrap">
-              <span
-                className="reveal-line"
-                style={{ "--delay": "2" } as CSSProperties}
-              >
+            </span>
+            <span className="reveal-wrap">
+              <span className="reveal-line" style={{ "--delay": "2" } as CSSProperties}>
                 Developer
               </span>
-            </div>
+            </span>
           </h1>
 
           <p className="hero-sub">
-            FPT University graduate specialising in JavaScript and TypeScript. I
-            build clean, performant web applications — from polished UIs to
-            scalable APIs.
+            FPT University graduate specialising in{" "}
+            <strong>JavaScript and TypeScript</strong>. I build clean, performant
+            web applications — from polished UIs to scalable APIs.
           </p>
 
-          <div className="hero-cta">
-            <a href="#contact" className="btn-primary">
-              <span data-locale="touch">Get in touch →</span>
-            </a>
-            <a href="#projects" className="btn-ghost">
-              <span data-locale="view">View work</span>
-            </a>
-            <CVViewer />
-          </div>
+          <HeroCta />
+
+          <dl className="hero-meta">
+            <div>
+              <dt>Based in</dt>
+              <dd>Vietnam · Remote</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Next.js · Node.js</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Taking projects</dd>
+            </div>
+          </dl>
         </div>
 
-        {/* RIGHT — Three.js sphere + Tech stack */}
-        <div className="hero-right">
-          {/* 3D accent sphere — desktop only, no SSR */}
-          <ThreeSphereClient />
+        <div className="hero-right" id="stack">
+          <div className="hero-orbit">
+            <ThreeSphereClient />
+          </div>
 
-          <div className="section-label-inline">Tech stack</div>
-          <div className="skills-grid-2">
-            <div className="skill-group">
-              <div className="skill-group-title">Frontend</div>
-              <div className="skill-tags">
-                {frontendSkills.map((skill, i) => (
+          <div className="stack-head">
+            <span>Tech stack</span>
+            <em>{FRONTEND.length + BACKEND.length} tools</em>
+          </div>
+
+          <div className="stack-groups">
+            <div className="stack-group">
+              <p>Frontend</p>
+              <div className="chip-row">
+                {FRONTEND.map((skill, i) => (
                   <span
                     key={skill}
-                    className="skill-tag"
+                    className="chip"
                     style={{ "--i": String(i) } as CSSProperties}
                   >
                     {skill}
@@ -218,15 +253,15 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <div className="skill-group">
-              <div className="skill-group-title">Backend &amp; DevOps</div>
-              <div className="skill-tags">
-                {backendSkills.map((skill, i) => (
+            <div className="stack-group">
+              <p>Backend &amp; DevOps</p>
+              <div className="chip-row">
+                {BACKEND.map((skill, i) => (
                   <span
                     key={skill}
-                    className="skill-tag"
+                    className="chip"
                     style={
-                      { "--i": String(frontendSkills.length + i) } as CSSProperties
+                      { "--i": String(FRONTEND.length + i) } as CSSProperties
                     }
                   >
                     {skill}
@@ -236,58 +271,98 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* EXPERIENCE */}
-      <div className="section" id="experience">
-        <div className="section-label">Experience</div>
-        <div className="timeline">
-          <div className="timeline-item">
-            <div className="timeline-dot" />
-            <div className="timeline-date">2024 - Present</div>
-            <div className="timeline-content">
-              <h3 className="timeline-title">Freelance Fullstack Developer</h3>
-              <h4 className="timeline-org">Remote · Global</h4>
-              <p className="timeline-desc">
-                Building bespoke web applications and high-performance landing
-                pages. Specializing in Next.js, React, Node.js, and modern cloud
-                platforms. Focused on deliverability, SEO excellence, and
-                responsive layout systems.
-              </p>
-            </div>
-          </div>
+      <ScrollCue />
 
-          <div className="timeline-item">
-            <div className="timeline-dot" />
-            <div className="timeline-date">2021 - 2025</div>
-            <div className="timeline-content">
-              <h3 className="timeline-title">B.S. Software Engineering</h3>
-              <h4 className="timeline-org">FPT University</h4>
-              <p className="timeline-desc">
-                Focused on advanced software engineering principles, web
-                technologies, database management, and distributed systems.
-                Built numerous practical academic and commercial projects.
-              </p>
-            </div>
-          </div>
+      {/* ── MARQUEE ────────────────────────────────────────── */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <span key={copy}>
+              {MARQUEE.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </span>
+          ))}
         </div>
       </div>
 
-      {/* PROJECTS */}
-      <div className="section" id="projects">
-        <div className="section-label">Selected work</div>
+      {/* ── EXPERIENCE ─────────────────────────────────────── */}
+      <section className="band band--split" id="experience">
+        <div className="rail">
+          <p className="eyebrow">
+            Experience
+            <span className="idx">01</span>
+          </p>
+          <p className="rail-note">
+            Four years of study, then straight into shipping for real clients.
+          </p>
+        </div>
+
+        <div className="timeline">
+          <div className="timeline-item" data-reveal="">
+            <div className="timeline-dot" />
+            <p className="timeline-date">2024 — Present</p>
+            <h3 className="timeline-title">Freelance Fullstack Developer</h3>
+            <h4 className="timeline-org">Remote · Global</h4>
+            <p className="timeline-desc">
+              Building bespoke web applications and high-performance landing
+              pages in Next.js, React, and Node.js on modern cloud platforms.
+              Focused on deliverability, SEO, and responsive layout systems that
+              hold up on real devices.
+            </p>
+          </div>
+
+          <div className="timeline-item" data-reveal="2">
+            <div className="timeline-dot" />
+            <p className="timeline-date">2021 — 2025</p>
+            <h3 className="timeline-title">B.S. Software Engineering</h3>
+            <h4 className="timeline-org">FPT University</h4>
+            <p className="timeline-desc">
+              Advanced software engineering principles, web technologies,
+              database management, and distributed systems — alongside a steady
+              stream of academic and commercial builds.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── WORK ───────────────────────────────────────────── */}
+      <section className="band band--split" id="work">
+        <div className="rail">
+          <p className="eyebrow">
+            Selected work
+            <span className="idx">02</span>
+          </p>
+          <p className="rail-note">
+            Three builds that cover the range: campaign site, storefront, and
+            enterprise platform.
+          </p>
+        </div>
+
         <div className="projects">
-          {/* 3D tilt via ProjectCard client component */}
           <ProjectCard>
-            <div className="project-preview tram-preview" aria-label="Trạm Học visual preview"><span>08:25</span><strong>focus session</strong><i>lo-fi • pomodoro</i></div>
-            <div>
-              <div className="project-num">01</div>
-              <div className="project-title">Trạm Học</div>
+            <div
+              className="project-preview tram-preview"
+              aria-label="Trạm Học — focus session preview"
+            >
+              <i className="art" aria-hidden="true" />
+              <span>08:25 · focus session</span>
+              <strong>Trạm Học</strong>
+              <i>lo-fi · pomodoro · sticky notes</i>
+            </div>
+
+            <div className="project-body">
+              <div className="project-head">
+                <span className="project-num">01</span>
+                <h3 className="project-title">Trạm Học</h3>
+              </div>
               <p className="project-desc">
                 Online study workspace built for FPT Education&apos;s &quot;Đợi
-                Mình Là Rực Rỡ&quot; campaign. Features Pomodoro timer, lo-fi
-                music player, sticky notes and focus mode — supporting students
-                during exam season.
+                Mình Là Rực Rỡ&quot; campaign. Pomodoro timer, lo-fi player,
+                sticky notes, and a distraction-free focus mode — supporting
+                students through exam season.
               </p>
               <div className="project-tags">
                 <span className="ptag">Next.js</span>
@@ -295,35 +370,46 @@ export default function Home() {
                 <span className="ptag">FPT Education</span>
                 <span className="ptag">Tailwind CSS</span>
               </div>
-            </div>
-            <div className="project-links">
-              <a
-                className="plink featured"
-                href="https://tramhoc.fpt.edu.vn"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                ↗ Live site
-              </a>
-              <Link
-                className="plink"
-                href="/projects/tram-hoc"
-                transitionTypes={["nav-forward"]}
-              >
-                → Case study
-              </Link>
+              <div className="project-links">
+                <a
+                  className="plink featured"
+                  href="https://tramhoc.fpt.edu.vn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live site ↗
+                </a>
+                <Link
+                  className="plink"
+                  href="/projects/tram-hoc"
+                  transitionTypes={["nav-forward"]}
+                >
+                  Case study →
+                </Link>
+              </div>
             </div>
           </ProjectCard>
 
           <ProjectCard>
-            <div className="project-preview tea-preview" aria-label="TeaCraft visual preview"><span>TEA CRAFT</span><strong>Jasmine No. 04</strong><i>add to bag · $18</i></div>
-            <div>
-              <div className="project-num">02</div>
-              <div className="project-title">TeaCraft</div>
+            <div
+              className="project-preview tea-preview"
+              aria-label="TeaCraft — storefront preview"
+            >
+              <i className="art" aria-hidden="true" />
+              <span>Tea Craft · storefront</span>
+              <strong>Jasmine No. 04</strong>
+              <i>add to bag · $18</i>
+            </div>
+
+            <div className="project-body">
+              <div className="project-head">
+                <span className="project-num">02</span>
+                <h3 className="project-title">TeaCraft</h3>
+              </div>
               <p className="project-desc">
-                Full-featured e-commerce storefront for a tea brand. Includes
-                product catalog, shopping cart, user authentication and order
-                management with a clean, responsive interface.
+                Full-featured e-commerce storefront for a tea brand: product
+                catalog, cart, user authentication, and order management behind a
+                clean, responsive interface.
               </p>
               <div className="project-tags">
                 <span className="ptag">React</span>
@@ -332,36 +418,54 @@ export default function Home() {
                 <span className="ptag">shadcn/ui</span>
                 <span className="ptag">React Query</span>
               </div>
-            </div>
-            <div className="project-links">
-              <Link
-                className="plink featured"
-                href="/projects/tea-craft"
-                transitionTypes={["nav-forward"]}
-              >
-                → Case study
-              </Link>
-              <a
-                className="plink"
-                href="https://github.com/hdung7903/teecraft-fe"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                ↗ GitHub
-              </a>
+              <div className="project-links">
+                <Link
+                  className="plink featured"
+                  href="/projects/tea-craft"
+                  transitionTypes={["nav-forward"]}
+                >
+                  Case study →
+                </Link>
+                <a
+                  className="plink"
+                  href="https://github.com/hdung7903/teecraft-fe"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+              </div>
             </div>
           </ProjectCard>
 
           <ProjectCard>
-            <div className="project-preview erp-preview" aria-label="ERP dashboard visual preview"><span>TEAM OVERVIEW</span><strong>12 tasks in progress</strong><i>HR · Projects · Calendar</i></div>
-            <div>
-              <div className="project-num">03</div>
-              <div className="project-title">ERP Template</div>
+            <div
+              className="project-preview erp-preview"
+              aria-label="ERP Template — dashboard preview"
+            >
+              <i className="art" aria-hidden="true">
+                {[38, 62, 48, 88, 55, 72, 44].map((h, i) => (
+                  <b
+                    key={h}
+                    style={{ "--h": `${h}%`, "--d": String(i) } as CSSProperties}
+                  />
+                ))}
+              </i>
+              <span>Team overview</span>
+              <strong>12 tasks in progress</strong>
+              <i>HR · Projects · Calendar</i>
+            </div>
+
+            <div className="project-body">
+              <div className="project-head">
+                <span className="project-num">03</span>
+                <h3 className="project-title">ERP Template</h3>
+              </div>
               <p className="project-desc">
-                Full-stack enterprise ERP system with HRM, Agile/Scrum project
-                management, internal chat, calendar and real-time notifications.
-                Built on a Spring Boot modular monolith with a Next.js dashboard,
-                RBAC, JWT auth and PostgreSQL.
+                Full-stack enterprise ERP with HRM, Agile/Scrum project
+                management, internal chat, calendar, and real-time
+                notifications — a Spring Boot modular monolith behind a Next.js
+                dashboard, with RBAC, JWT auth, and PostgreSQL.
               </p>
               <div className="project-tags">
                 <span className="ptag">Next.js</span>
@@ -371,279 +475,218 @@ export default function Home() {
                 <span className="ptag">Redis</span>
                 <span className="ptag">Docker</span>
               </div>
-            </div>
-            <div className="project-links">
-              <Link
-                className="plink featured"
-                href="/projects/erp-template"
-                transitionTypes={["nav-forward"]}
-              >
-                → Case study
-              </Link>
-              <a
-                className="plink"
-                href="https://github.com/hdung7903/erp-template"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                ↗ GitHub
-              </a>
+              <div className="project-links">
+                <Link
+                  className="plink featured"
+                  href="/projects/erp-template"
+                  transitionTypes={["nav-forward"]}
+                >
+                  Case study →
+                </Link>
+                <a
+                  className="plink"
+                  href="https://github.com/hdung7903/erp-template"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+              </div>
             </div>
           </ProjectCard>
         </div>
-      </div>
+      </section>
+
+      {/* ── PROCESS ────────────────────────────────────────── */}
+      <section className="band band--split" id="process">
+        <div className="rail">
+          <p className="eyebrow">
+            How it works
+            <span className="idx">03</span>
+          </p>
+          <p className="rail-note">
+            Three stages, each ending in something you can see and sign off.
+          </p>
+        </div>
+
+        <div className="grid-3">
+          {PROCESS.map((item, i) => (
+            <div
+              key={item.num}
+              className="tile"
+              data-num={item.num}
+              data-reveal={i ? String(i + 1) : ""}
+            >
+              <p className="tile-kicker">Step {item.num}</p>
+              <h3 className="tile-title">{item.title}</h3>
+              <p className="tile-desc">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <ProjectEstimator />
 
-      {/* PROCESS */}
-      <div className="section" id="process">
-        <div className="section-label">Work Process</div>
-        <div className="process-grid">
-          <div className="process-card">
-            <div className="process-num">01</div>
-            <div className="process-title">Discovery &amp; Plan</div>
-            <p className="process-desc">
-              Understanding target goals, analyzing user needs, choosing optimal
-              tech stack, and defining clear milestones to ensure on-time
-              delivery.
-            </p>
-          </div>
-          <div className="process-card">
-            <div className="process-num">02</div>
-            <div className="process-title">Development &amp; Refinement</div>
-            <p className="process-desc">
-              Writing clean, robust TypeScript code. Crafting beautiful layouts
-              using modern styling, ensuring accessibility (a11y) and fast
-              performance metrics.
-            </p>
-          </div>
-          <div className="process-card">
-            <div className="process-num">03</div>
-            <div className="process-title">Deployment &amp; Handover</div>
-            <p className="process-desc">
-              Configuring automated CI/CD pipeline tests, optimizing
-              SEO/metadata, setting up secure analytics, and delivering a clean
-              package.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* SERVICES */}
-      <div className="section" id="services">
-        <div className="section-label">What I offer</div>
-        <div className="services-grid">
-          <div className="service-card">
-            <div className="service-icon">◈</div>
-            <div className="service-title">Landing Page</div>
-            <p className="service-desc">
-              Responsive, conversion-focused landing pages with clean UI and
-              fast load times. React or Next.js.
-            </p>
-          </div>
-          <div className="service-card">
-            <div className="service-icon">◉</div>
-            <div className="service-title">Web Application</div>
-            <p className="service-desc">
-              Full-featured web apps — dashboards, portals, internal tools —
-              with authentication and database integration.
-            </p>
-          </div>
-          <div className="service-card">
-            <div className="service-icon">◐</div>
-            <div className="service-title">REST API / Backend</div>
-            <p className="service-desc">
-              RESTful APIs with Node.js or NestJS, connected to MongoDB or SQL
-              databases. JWT auth included.
-            </p>
-          </div>
-          <div className="service-card">
-            <div className="service-icon">◑</div>
-            <div className="service-title">Mobile App (React Native)</div>
-            <p className="service-desc">
-              Cross-platform iOS &amp; Android apps built with React Native and
-              Expo. Shared codebase, native feel.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* WHY WORK WITH ME */}
-      <div className="section" id="why">
-        <div className="section-label">Why work with me</div>
-        <div className="pillars-grid">
-          <div className="pillar-card">
-            <span className="pillar-icon">◇</span>
-            <div className="pillar-title">Clear communication</div>
-            <p className="pillar-desc">
-              Regular updates, honest timelines, and no jargon. You always know
-              exactly where your project stands.
-            </p>
-          </div>
-          <div className="pillar-card">
-            <span className="pillar-icon">◆</span>
-            <div className="pillar-title">Production-grade code</div>
-            <p className="pillar-desc">
-              Type-safe TypeScript, tested flows, and clean architecture you or
-              any future developer can build on.
-            </p>
-          </div>
-          <div className="pillar-card">
-            <span className="pillar-icon">◈</span>
-            <div className="pillar-title">Performance first</div>
-            <p className="pillar-desc">
-              Fast load times, strong Core Web Vitals, and SEO-ready output —
-              because speed wins users and rankings.
-            </p>
-          </div>
-          <div className="pillar-card">
-            <span className="pillar-icon">❖</span>
-            <div className="pillar-title">You own everything</div>
-            <p className="pillar-desc">
-              Full source code, documentation, and a clean handover. No
-              lock-in, no hidden dependencies.
-            </p>
-          </div>
+      {/* ── SERVICES ───────────────────────────────────────── */}
+      <section className="band band--split" id="services">
+        <div className="rail">
+          <p className="eyebrow">
+            What I offer
+            <span className="idx">05</span>
+          </p>
+          <p className="rail-note">
+            Starting prices are real floors, not bait — the estimator above gives
+            a fuller picture.
+          </p>
         </div>
 
-        <div className="stats-strip">
-          <div className="stat-item">
-            <span className="stat-value">&lt;24h</span>
-            <span className="stat-label">Response time</span>
+        <div className="grid-2">
+          {SERVICES.map((item, i) => (
+            <div
+              key={item.title}
+              className="tile"
+              data-reveal={i ? String(Math.min(i + 1, 4)) : ""}
+            >
+              <span className="tile-icon" aria-hidden="true">
+                {item.icon}
+              </span>
+              <p className="tile-kicker">{item.kicker}</p>
+              <h3 className="tile-title">{item.title}</h3>
+              <p className="tile-desc">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── WHY ────────────────────────────────────────────── */}
+      <section className="band band--split" id="why">
+        <div className="rail">
+          <p className="eyebrow">
+            Why work with me
+            <span className="idx">06</span>
+          </p>
+          <p className="rail-note">
+            The things clients actually notice, six months after launch.
+          </p>
+        </div>
+
+        <div>
+          <div className="grid-4">
+            {PILLARS.map((item, i) => (
+              <div
+                key={item.title}
+                className="tile"
+                data-reveal={i ? String(Math.min(i + 1, 4)) : ""}
+              >
+                <span className="tile-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+                <h3 className="tile-title">{item.title}</h3>
+                <p className="tile-desc">{item.desc}</p>
+              </div>
+            ))}
           </div>
-          <div className="stat-item">
-            <span className="stat-value">100%</span>
-            <span className="stat-label">Code ownership</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-value">7+</span>
-            <span className="stat-label">Years coding</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-value">∞</span>
-            <span className="stat-label">Post-launch support</span>
+
+          <div className="stats-strip">
+            {STATS.map((stat) => (
+              <StatCounter key={stat.label} value={stat.value} label={stat.label} />
+            ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* FAQ */}
-      <div className="section" id="faq">
-        <div className="section-label">FAQ</div>
+      {/* ── FAQ ────────────────────────────────────────────── */}
+      <section className="band band--split" id="faq">
+        <div className="rail">
+          <p className="eyebrow">
+            FAQ
+            <span className="idx">07</span>
+          </p>
+          <p className="rail-note">
+            Still unsure about something? Ask the assistant, bottom right.
+          </p>
+        </div>
+
         <div className="faq-list">
-          <details className="faq-item">
-            <summary>
-              How much does a project cost?
-              <span className="faq-marker" aria-hidden="true" />
-            </summary>
-            <p className="faq-answer">
-              It depends on scope. A landing page, a full web app, and a mobile
-              app are very different efforts. Tell me what you need and I&apos;ll
-              send a clear, itemised quote with no surprises — usually within a
-              day.
-            </p>
-          </details>
-          <details className="faq-item">
-            <summary>
-              How long will it take?
-              <span className="faq-marker" aria-hidden="true" />
-            </summary>
-            <p className="faq-answer">
-              A polished landing page typically takes 1–2 weeks; a full web app
-              with auth and a database runs 4–8 weeks depending on features.
-              You&apos;ll get a milestone-based timeline before we start so you
-              can plan around it.
-            </p>
-          </details>
-          <details className="faq-item">
-            <summary>
-              Do I own the code and design?
-              <span className="faq-marker" aria-hidden="true" />
-            </summary>
-            <p className="faq-answer">
-              Yes — completely. On delivery you receive the full source code,
-              documentation, and deployment setup. Everything lives in your
-              repositories and accounts. No vendor lock-in.
-            </p>
-          </details>
-          <details className="faq-item">
-            <summary>
-              What happens after launch?
-              <span className="faq-marker" aria-hidden="true" />
-            </summary>
-            <p className="faq-answer">
-              I don&apos;t disappear after handover. I offer a support window
-              for fixes and questions, and I&apos;m available for ongoing
-              maintenance or new features whenever you need them.
-            </p>
-          </details>
-          <details className="faq-item">
-            <summary>
-              Can you work with my existing team or codebase?
-              <span className="faq-marker" aria-hidden="true" />
-            </summary>
-            <p className="faq-answer">
-              Absolutely. I can join an existing project, follow your
-              conventions, and collaborate through Git, code reviews, and your
-              preferred tools — or take full ownership of a greenfield build.
-            </p>
-          </details>
+          {FAQS.map(({ q, a }) => (
+            <details className="faq-item" key={q}>
+              <summary>
+                {q}
+                <span className="faq-marker" aria-hidden="true" />
+              </summary>
+              <p className="faq-answer">{a}</p>
+            </details>
+          ))}
           <details className="faq-item">
             <summary>
               How do we get started?
               <span className="faq-marker" aria-hidden="true" />
             </summary>
             <p className="faq-answer">
-              Just{' '}
-              <a href="#contact">send me a message</a> describing your idea.
-              We&apos;ll talk through the goals, I&apos;ll suggest an approach
-              and a quote, and once it works for you, we begin. Simple.
+              Just <a className="tlink" href="#contact">send me a message</a>{" "}
+              describing your idea. We&apos;ll talk through the goals, I&apos;ll
+              suggest an approach and a quote, and once it works for you, we
+              begin.
             </p>
           </details>
         </div>
-      </div>
+      </section>
 
-      {/* CONTACT */}
-      <div className="section" id="contact">
-        <div className="section-label">Contact</div>
+      {/* ── CONTACT ────────────────────────────────────────── */}
+      <section className="band" id="contact">
+        <p className="eyebrow" style={{ marginBottom: "2.5rem" }}>
+          Contact
+          <span className="idx">08</span>
+        </p>
+
         <div className="contact-grid">
           <div>
-            <div className="avail-badge">
-              <span className="dot" /> Open to projects
-            </div>
-            <div className="contact-head">
+            <h2 className="contact-head">
               Let&apos;s build
               <br />
               something
               <br />
-              together.
-            </div>
+              <em className="sheen">together.</em>
+            </h2>
             <p className="contact-sub">
               Available for freelance projects, short-term contracts, and
-              full-time opportunities. Response within 24h.
+              full-time opportunities. Response within 24 hours.
             </p>
+
             <div className="contact-trust">
               <span className="trust-line">
-                <span className="check">✓</span> Free initial consultation — no
-                commitment
+                <span className="check" aria-hidden="true">
+                  ✓
+                </span>
+                Free initial consultation — no commitment
               </span>
               <span className="trust-line">
-                <span className="check">✓</span> Clear, fixed quote before any
-                work begins
+                <span className="check" aria-hidden="true">
+                  ✓
+                </span>
+                Clear, fixed quote before any work begins
               </span>
               <span className="trust-line">
-                <span className="check">✓</span> Full code ownership handed over
-                on delivery
+                <span className="check" aria-hidden="true">
+                  ✓
+                </span>
+                Full code ownership handed over on delivery
               </span>
             </div>
           </div>
+
           <div>
             <ContactForm />
+
             <div className="contact-links">
               <a className="clink" href="mailto:leduyhoangdung6i@gmail.com">
-                <div>
+                <span>
                   <span className="clink-label">Email</span>
                   <span className="clink-val">leduyhoangdung6i@gmail.com</span>
-                </div>
+                </span>
+                <span className="clink-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
               <a
                 className="clink"
@@ -651,10 +694,13 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <div>
+                <span>
                   <span className="clink-label">LinkedIn</span>
                   <span className="clink-val">linkedin.com/in/hdung7903</span>
-                </div>
+                </span>
+                <span className="clink-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
               <a
                 className="clink"
@@ -662,15 +708,18 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <div>
+                <span>
                   <span className="clink-label">GitHub</span>
                   <span className="clink-val">github.com/hdung7903</span>
-                </div>
+                </span>
+                <span className="clink-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }

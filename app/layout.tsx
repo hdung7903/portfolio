@@ -1,23 +1,26 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, DM_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import "./portfolio.css";
-import NavLinks from "./components/NavLinks";
+import { LocaleProvider } from "./components/LocaleProvider";
+import SiteNav from "./components/SiteNav";
 import CustomCursor from "./components/CustomCursor";
 import ClientEffects from "./components/ClientEffects";
+import ScrollProgress from "./components/ScrollProgress";
 import AiChatbot from "./components/AiChatbot";
-import LocaleToggle from "./components/LocaleToggle";
 
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
   weight: ["300", "400", "500"],
+  display: "swap",
 });
 
 const dmMono = DM_Mono({
   variable: "--font-dm-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
+  display: "swap",
 });
 
 const instrumentSerif = Instrument_Serif({
@@ -25,13 +28,25 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: ["400"],
   style: ["normal", "italic"],
+  display: "swap",
 });
+
+const TITLE = "Hoàng Dũng — hdung7903 | Frontend & Fullstack Developer";
+const DESCRIPTION =
+  "FPT University graduate specialising in JavaScript and TypeScript. I build clean, performant web applications — from polished UIs to scalable APIs. Available for freelance projects.";
+
+export const viewport: Viewport = {
+  themeColor: "#08080a",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hdung7903.id.vn"),
-  title: "Hoàng Dũng — hdung7903 | Frontend & Fullstack Developer",
-  description:
-    "FPT University graduate specializing in JavaScript and TypeScript. I build clean, performant web applications — from polished UIs to scalable APIs. Available for freelance projects.",
+  title: {
+    default: TITLE,
+    template: "%s — Hoàng Dũng",
+  },
+  description: DESCRIPTION,
   keywords: [
     "Hoàng Dũng",
     "hdung7903",
@@ -60,11 +75,9 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    nocache: false,
     googleBot: {
       index: true,
       follow: true,
-      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -73,25 +86,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "vi_VN",
+    alternateLocale: ["en_US"],
     url: "https://hdung7903.id.vn",
-    title: "Hoàng Dũng — hdung7903 | Frontend & Fullstack Developer",
-    description:
-      "FPT University graduate specializing in JavaScript and TypeScript. I build clean, performant web applications — from polished UIs to scalable APIs. Available for freelance projects.",
+    title: TITLE,
+    description: DESCRIPTION,
     siteName: "Hoàng Dũng Portfolio",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Hoàng Dũng — hdung7903 | Frontend & Fullstack Developer Portfolio Image",
+        alt: "Hoàng Dũng — hdung7903 | Frontend & Fullstack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hoàng Dũng — hdung7903 | Frontend & Fullstack Developer",
-    description:
-      "FPT University graduate specializing in JavaScript and TypeScript. I build clean, performant web applications — from polished UIs to scalable APIs. Available for freelance projects.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
     creator: "@hdung7903",
   },
@@ -105,6 +117,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const year = new Date().getFullYear();
+
   return (
     <html
       lang="en"
@@ -112,26 +126,49 @@ export default function RootLayout({
       className={`${outfit.variable} ${dmMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* Custom neon cursor */}
-        <CustomCursor />
+        <LocaleProvider>
+          {/* Drifting aurora field behind all content */}
+          <div className="atmosphere" aria-hidden="true" />
 
-        {/* Global JS-driven interactive effects */}
-        <ClientEffects />
+          <a className="skip-link" href="#main">
+            Skip to content
+          </a>
 
-        {/* Sticky nav — anchored during View Transitions */}
-        <nav style={{ viewTransitionName: "site-header" }}>
-          <span className="logo">hdung7903.id.vn</span>
-          <NavLinks />
-          <LocaleToggle />
-        </nav>
+          <ScrollProgress />
+          <CustomCursor />
+          <ClientEffects />
 
-        {children}
-        <AiChatbot />
+          <SiteNav />
 
-        <footer>
-          <span className="footer-copy">© 2026 Hoàng Dũng — hdung7903</span>
-          <span className="footer-copy">Built with Next.js</span>
-        </footer>
+          <main id="main">{children}</main>
+
+          <AiChatbot />
+
+          <footer className="site-footer">
+            <div className="footer-inner">
+              <span className="footer-copy">
+                © {year} Hoàng Dũng — built with Next.js
+              </span>
+              <div className="footer-social">
+                <a
+                  href="https://github.com/hdung7903"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://linkedin.com/in/hdung7903"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>
+                <a href="#main">Back to top ↑</a>
+              </div>
+            </div>
+          </footer>
+        </LocaleProvider>
       </body>
     </html>
   );
