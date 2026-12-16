@@ -2020,3 +2020,9 @@ legend {
 }
 
 @media print { [data-anim] { opacity: 1 !important; } }
+
+/* 320px phones: logo, menu and language switch need to fit one row */
+@media (max-width: 360px) {
+  .nav-inner { gap: 0.5rem; }
+  .locale-toggle button { padding-inline: 0.45rem; }
+}
