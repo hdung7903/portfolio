@@ -714,13 +714,13 @@ export default function Home() {
               </a>
               <a
                 className="clink"
-                href="https://t.me/+84395081725"
+                href="https://t.me/hdung7903"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <span>
                   <span className="clink-label">Telegram</span>
-                  <span className="clink-val">0395 081 725</span>
+                  <span className="clink-val">@hdung7903</span>
                 </span>
                 <span className="clink-arrow" aria-hidden="true">
                   ↗
