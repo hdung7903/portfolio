@@ -48,7 +48,7 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
  * All scroll motion that needs script:
- *  - blocks enter from their side, and replay after leaving below the screen
+ *  - blocks enter from their side, and replay in both scroll directions
  *  - each section exposes its progress as --enter and --pass for CSS
  *  - project cards report how far the next one covers them (--cover)
  * Nothing is hidden until this runs, so the page stays readable without JS.
@@ -77,23 +77,25 @@ export default function ScrollReveal() {
           .filter((e) => e.isIntersecting && (e.target as HTMLElement).dataset.anim === 'out')
           .forEach((e, order) => play(e.target as HTMLElement, order));
       },
-      // Start a little way inside the screen, where the motion can be seen.
-      { rootMargin: '0px 0px -12% 0px' },
+      // Start a little way inside either edge, where the motion can be seen.
+      { rootMargin: '-12% 0px -12% 0px' },
     );
 
     const leave = new IntersectionObserver((entries) => {
       for (const e of entries) {
-        // Gone below the fold: arm it again for the next pass.
-        if (e.isIntersecting || e.boundingClientRect.top < window.innerHeight) continue;
+        // Fully off screen: arm it again, to come back from the side it left.
+        if (e.isIntersecting) continue;
         const el = e.target as HTMLElement;
         window.clearTimeout(timers.get(el));
+        el.dataset.dir = e.boundingClientRect.top < 0 ? 'above' : 'below';
         el.dataset.anim = 'out';
       }
     });
 
     for (const el of elements) {
       el.dataset.fx = EFFECTS.find(([selector]) => el.matches(selector))?.[1] ?? 'up';
-      el.dataset.anim = el.getBoundingClientRect().bottom < 0 ? 'done' : 'out';
+      el.dataset.dir = el.getBoundingClientRect().bottom < 0 ? 'above' : 'below';
+      el.dataset.anim = 'out';
       enter.observe(el);
       leave.observe(el);
     }
@@ -120,9 +122,17 @@ export default function ScrollReveal() {
         card.style.setProperty('--cover', clamp(1 - (gap - 20) / a.height).toFixed(3));
       });
 
-      // The last few pixels of a page never clear the observer margin.
-      if (window.scrollY + vh >= document.documentElement.scrollHeight - 4) {
-        elements.filter((el) => el.dataset.anim === 'out').forEach(play);
+      // At either end of the page, what's on screen can't clear the observer margin.
+      const atEnd =
+        window.scrollY < 4 || window.scrollY + vh >= document.documentElement.scrollHeight - 4;
+      if (atEnd) {
+        elements
+          .filter((el) => {
+            if (el.dataset.anim !== 'out') return false;
+            const { top, bottom } = el.getBoundingClientRect();
+            return bottom > 0 && top < vh;
+          })
+          .forEach(play);
       }
     };
     const schedule = () => {
