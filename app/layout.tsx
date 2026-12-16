@@ -10,6 +10,7 @@ import ScrollProgress from "./components/ScrollProgress";
 import ScrollReveal from "./components/ScrollReveal";
 import Tx from "./components/Tx";
 import AiChatbot from "./components/AiChatbot";
+import { CHAT_ENABLED } from "./lib/features";
 
 // Both faces need the Vietnamese subset, or accented letters fall back mid-word.
 const bodyFace = Be_Vietnam_Pro({
@@ -146,7 +147,7 @@ export default function RootLayout({
 
           <main id="main">{children}</main>
 
-          <AiChatbot />
+          {CHAT_ENABLED && <AiChatbot />}
 
           <footer className="site-footer">
             <div className="footer-inner">

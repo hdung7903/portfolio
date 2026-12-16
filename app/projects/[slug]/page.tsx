@@ -34,7 +34,6 @@ const PROJECTS_MAP: Record<string, ProjectData> = {
     role: "Fullstack Developer",
     duration: "04/2026 - 05/2026",
     tags: ["Next.js", "TypeScript", "FPT Education", "Tailwind CSS"],
-    liveUrl: "https://tramhoc.fpt.edu.vn",
     overview: "Trạm Học is an immersive online study workspace developed for FPT Education's \"Đợi Mình Là Rực Rỡ\" campaign. It provides students with a peaceful, highly focused digital environment to study, featuring custom Pomodoro timers, interactive sticky notes, atmospheric ambient lo-fi music playlists, and a distractions-free minimalist view to increase efficiency during intense exam periods.",
     features: [
       "Customizable Pomodoro timer with pre-set intervals for session and breaks.",

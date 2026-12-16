@@ -384,16 +384,8 @@ export default function Home() {
                 <span className="ptag">Tailwind CSS</span>
               </div>
               <div className="project-links">
-                <a
-                  className="plink featured"
-                  href="https://tramhoc.fpt.edu.vn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Tx s={"Live site ↗"} />
-                </a>
                 <Link
-                  className="plink"
+                  className="plink featured"
                   href="/projects/tram-hoc"
                   transitionTypes={["nav-forward"]}
                 >
@@ -617,7 +609,7 @@ export default function Home() {
             <span className="idx">07</span>
           </p>
           <p className="rail-note">
-            <Tx s={"If yours is not here, the assistant in the corner can answer it."} />
+            <Tx s={"If yours is not here, ask it through the contact form."} />
           </p>
         </div>
 
@@ -701,6 +693,34 @@ export default function Home() {
                 <span>
                   <span className="clink-label"><Tx s={"Email"} /></span>
                   <span className="clink-val">leduyhoangdung6i@gmail.com</span>
+                </span>
+                <span className="clink-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+              <a
+                className="clink"
+                href="https://zalo.me/0395081725"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  <span className="clink-label">Zalo</span>
+                  <span className="clink-val">0395 081 725</span>
+                </span>
+                <span className="clink-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+              <a
+                className="clink"
+                href="https://t.me/+84395081725"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  <span className="clink-label">Telegram</span>
+                  <span className="clink-val">0395 081 725</span>
                 </span>
                 <span className="clink-arrow" aria-hidden="true">
                   ↗

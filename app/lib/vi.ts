@@ -155,8 +155,8 @@ export const VI = {
 
   // FAQ
   "FAQ": "Hỏi đáp",
-  "If yours is not here, the assistant in the corner can answer it.":
-    "Chưa thấy câu của bạn? Trợ lý ở góc màn hình trả lời được.",
+  "If yours is not here, ask it through the contact form.":
+    "Chưa thấy câu của bạn? Cứ hỏi qua form liên hệ.",
   "The questions I get asked most.": "Những câu mình được hỏi nhiều nhất.",
   "How much does a project cost?": "Một dự án tốn bao nhiêu?",
   "Scope decides it. A landing page and a web app with accounts and a database are different orders of work. Describe what you need and you will get an itemised quote, usually inside a day, with the assumptions written down so you can argue with them.":
@@ -202,6 +202,8 @@ export const VI = {
   "Send project brief →": "Gửi yêu cầu →",
   "Received — Dũng will reply within 24 hours.": "Đã nhận. Dũng sẽ phản hồi trong 24 giờ.",
   "Could not send right now.": "Hiện chưa gửi được.",
+  "The form isn't connected yet. Email or message me on Zalo instead.":
+    "Form chưa được kết nối. Bạn gửi email hoặc nhắn Zalo giúp mình nhé.",
   "Send it by email instead →": "Gửi qua email →",
   "Project": "Dự án",
   "Budget": "Ngân sách",

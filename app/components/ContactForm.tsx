@@ -42,7 +42,7 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      if (!response.ok) throw new Error(String(response.status));
 
       form.reset();
       setValues(EMPTY);
@@ -50,7 +50,7 @@ export default function ContactForm() {
         state: 'ok',
         text: 'Received — Dũng will reply within 24 hours.',
       });
-    } catch {
+    } catch (error) {
       const draft = [
         payload.message,
         '',
@@ -60,7 +60,11 @@ export default function ContactForm() {
       ].join('\n');
       setStatus({
         state: 'error',
-        text: 'Could not send right now.',
+        // 503 means no delivery channel is set up, so retrying won't help.
+        text:
+          (error as Error).message === '503'
+            ? "The form isn't connected yet. Email or message me on Zalo instead."
+            : 'Could not send right now.',
         mailto:
           'mailto:leduyhoangdung6i@gmail.com?subject=' +
           encodeURIComponent(tr('Project brief')) +
