@@ -13,7 +13,7 @@ interface ProjectData {
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
-  screenshot?: string;
+  screenshots?: { src: string; alt: string }[];
   overview: Phrase;
   features: Phrase[];
   architecture: {
@@ -73,8 +73,12 @@ const PROJECTS_MAP: Record<string, ProjectData> = {
     role: "Lead Frontend Developer",
     duration: "10/2025 - 11/2025",
     tags: ["Next.js", "TypeScript", "Redux", "Fabric.js", "shadcn/ui"],
+    liveUrl: "https://teeshop.hdung7903.id.vn",
     githubUrl: "https://github.com/hdung7903/teecraft-fe",
-    screenshot: "/previews/teecraft.webp",
+    screenshots: [
+      { src: "/previews/teecraft-home.webp", alt: "TeeCraft home page" },
+      { src: "/previews/teecraft-shop.webp", alt: "TeeCraft product catalogue" },
+    ],
     overview: "TeeCraft is a Vietnamese T-shirt store where customers can buy from the catalogue or design their own. The design studio takes a text prompt or an uploaded photo, generates or restyles the artwork with AI, and places it on the garment on a canvas. Cart, checkout, saved designs and an admin back office complete the flow.",
     features: [
       "AI design chat that generates artwork from a prompt or restyles an uploaded photo.",
@@ -223,16 +227,17 @@ export default async function ProjectDetail({ params }: { params: Params }) {
         <div className="cs-section" data-reveal="">
           <h2 className="cs-section-title"><Tx s={"Overview"} /></h2>
           <p className="cs-section-text"><Tx s={project.overview} /></p>
-          {project.screenshot && (
+          {project.screenshots?.map((shot) => (
             <Image
+              key={shot.src}
               className="cs-shot"
-              src={project.screenshot}
-              alt={`${project.title} home page`}
+              src={shot.src}
+              alt={shot.alt}
               width={1200}
               height={675}
               sizes="(max-width: 900px) 100vw, 860px"
             />
-          )}
+          ))}
           <div className="cs-links">
             {project.liveUrl && (
               <a

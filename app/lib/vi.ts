@@ -55,6 +55,7 @@ export const VI = {
   "A study workspace for FPT Education's \"Đợi Mình Là Rực Rỡ\" campaign. Pomodoro timer, lo-fi player, and sticky notes, all of which survive a page reload, because students kept losing sessions during exam week.":
     "Không gian học tập cho chiến dịch “Đợi Mình Là Rực Rỡ” của FPT Education. Đồng hồ Pomodoro, trình phát lo-fi và giấy ghi chú đều được giữ lại khi tải lại trang, vì sinh viên hay mất phiên học trong tuần thi.",
   "Live site ↗": "Xem trang thật ↗",
+  "Live demo ↗": "Xem demo ↗",
   "Case study →": "Chi tiết dự án →",
   "TeeCraft — design studio": "TeeCraft — xưởng thiết kế",
   "Draw it, wear it": "Vẽ ra, mặc vào",
