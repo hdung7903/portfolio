@@ -1003,7 +1003,7 @@ main { display: block; flex: 1 0 auto; }
 @keyframes spin-slow { to { rotate: 360deg; } }
 
 /* 02 — TeeCraft: screenshot of the running app */
-.tee-preview { background: #0d100c url('/previews/teecraft.webp') center top / 100% auto no-repeat; }
+.tee-preview { background: #0d100c url('/previews/teecraft-home.webp') center top / 100% auto no-repeat; }
 /* show the whole screenshot, with the caption underneath it */
 .tee-preview::before,
 .tee-preview::after { content: none; }

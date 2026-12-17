@@ -420,8 +420,16 @@ export default function Home() {
                 <span className="ptag">shadcn/ui</span>
               </div>
               <div className="project-links">
-                <Link
+                <a
                   className="plink featured"
+                  href="https://teeshop.hdung7903.id.vn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Tx s={"Live demo ↗"} />
+                </a>
+                <Link
+                  className="plink"
                   href="/projects/teecraft"
                   transitionTypes={["nav-forward"]}
                 >
