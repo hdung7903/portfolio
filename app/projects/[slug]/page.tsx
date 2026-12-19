@@ -108,13 +108,19 @@ const PROJECTS_MAP: Record<string, ProjectData> = {
     subtitle: "Full-stack ERP template: HR and access control working end to end, collaboration modules in progress.",
     role: "Fullstack Developer",
     duration: "05/2025 - Present",
+    liveUrl: "https://erp.hdung7903.id.vn",
+    screenshots: [
+      { src: "/previews/erp-hr.webp", alt: "ERP employee directory" },
+      { src: "/previews/erp-flow.webp", alt: "ERP cumulative flow report" },
+    ],
     tags: ["Next.js", "React", "Spring Boot", "Java", "PostgreSQL", "Redis", "Docker"],
     overview: "ERP Template is a full-stack enterprise resource planning template. HR management, authentication and role-based access control run end to end against a Spring Boot modular monolith backed by PostgreSQL and Redis. Scrum boards, calendar, chat and notifications have their database schema and Next.js screens, with the API wiring still in progress.",
     features: [
       "Complete HRM suite: employee onboarding, skill profiles, labour contracts with Vietnamese labour-law validation, two-level leave approval, and IP/GPS-based timekeeping.",
       "Role-based access control with a visual permission matrix for managing roles and granular permissions.",
       "Secure authentication: email login, OTP verification, refresh tokens, forced first-login password change, and account locking enforced at the JWT filter level.",
-      "Agile/Scrum screens for sprints, Kanban board and backlog, with the schema in place (UI on mock data for now).",
+      "Agile/Scrum project views: projects, sprints, Kanban board, backlog and flow reports (cumulative flow, cycle and lead time), explorable in the live demo.",
+      "Try it with the demo accounts on the login page (Admin, Project Manager, Developer, HR). The sample data is reset periodically.",
       "Chat, team calendar and notification center designed and laid out, not yet connected to the API."
     ],
     architecture: [

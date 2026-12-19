@@ -18,7 +18,7 @@ Mục tiêu: nhà tuyển dụng hoặc khách hàng xem trong một phút, tin 
 | Việc | Ai | Xong khi |
 | --- | --- | --- |
 | ~~Dựng demo TeeCraft trên Coolify, có dữ liệu mẫu~~ | Bạn | Xong: teeshop.hdung7903.id.vn |
-| Dựng demo ERP kèm tài khoản khách xem | Bạn + Code | Vào xem được phần nhân sự |
+| ~~Dựng demo ERP kèm tài khoản khách xem~~ | Bạn | Xong: erp.hdung7903.id.vn (4 tài khoản demo trên trang đăng nhập) |
 | Ảnh chụp 3–5 màn hình thật cho mỗi dự án, thay hình vẽ CSS | Code (cần demo) | Không còn hình minh hoạ |
 | Mỗi case study: phần bạn tự làm, một vấn đề khó, kết quả đo được | Bạn viết, Code đưa lên | Có ít nhất một con số thật mỗi dự án |
 | Thay dải số liệu chung chung bằng thành tích cụ thể | Bạn + Code | Bỏ "∞", "100%" |
