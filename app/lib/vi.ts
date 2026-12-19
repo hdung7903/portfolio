@@ -312,8 +312,10 @@ export const VI = {
     "Phân quyền theo vai trò với bảng ma trận trực quan để quản lý vai trò và quyền chi tiết.",
   "Secure authentication: email login, OTP verification, refresh tokens, forced first-login password change, and account locking enforced at the JWT filter level.":
     "Xác thực an toàn: đăng nhập email, OTP, refresh token, bắt đổi mật khẩu lần đầu và khoá tài khoản ngay tại bộ lọc JWT.",
-  "Agile/Scrum screens for sprints, Kanban board and backlog, with the schema in place (UI on mock data for now).":
-    "Giao diện Agile/Scrum cho sprint, bảng Kanban và backlog, đã có cơ sở dữ liệu (hiện dùng dữ liệu giả).",
+  "Agile/Scrum project views: projects, sprints, Kanban board, backlog and flow reports (cumulative flow, cycle and lead time), explorable in the live demo.":
+    "Quản lý dự án Agile/Scrum: dự án, sprint, bảng Kanban, backlog và báo cáo luồng công việc (cumulative flow, cycle time, lead time), xem thử được trên bản demo.",
+  "Try it with the demo accounts on the login page (Admin, Project Manager, Developer, HR). The sample data is reset periodically.":
+    "Dùng thử bằng các tài khoản demo ngay trên trang đăng nhập (Admin, Project Manager, Developer, HR). Dữ liệu mẫu được đặt lại định kỳ.",
   "Chat, team calendar and notification center designed and laid out, not yet connected to the API.":
     "Chat, lịch nhóm và trung tâm thông báo đã có giao diện, chưa nối API.",
   "Backend — Modular Monolith": "Backend — Modular Monolith",

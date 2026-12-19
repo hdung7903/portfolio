@@ -482,8 +482,16 @@ export default function Home() {
                 <span className="ptag">Docker</span>
               </div>
               <div className="project-links">
-                <Link
+                <a
                   className="plink featured"
+                  href="https://erp.hdung7903.id.vn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Tx s={"Live demo ↗"} />
+                </a>
+                <Link
+                  className="plink"
                   href="/projects/erp-template"
                   transitionTypes={["nav-forward"]}
                 >
