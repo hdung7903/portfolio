@@ -17,13 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22.13.0
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm run build
 
   # Runs only after `check` passes on main. Needs two repository secrets:
   #   COOLIFY_DEPLOY_WEBHOOK  the "Deploy webhook" URL from the app's Webhooks tab
